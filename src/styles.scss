@@ -1,1 +1,112 @@
 /* You can add global styles to this file, and also import other style files */
+@import 'bootstrap/scss/bootstrap';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+@keyframes rotate {
+  100% {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes opacityChange {
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: .5;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.border-outline-effects {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  border-color: transparent;
+  padding: 2px;
+
+  &>* {
+    background: #fff;
+    border-color: transparent;
+    z-index: 1;
+  }
+
+  .btn {
+    background: #fff;
+    border-color: transparent;
+
+    &:hover {
+      color: red;
+    }
+
+    &:active {
+      background: #fff;
+      border-color: transparent;
+      color: red;
+    }
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -2;
+    left: -50%;
+    top: -50%;
+    width: 200%;
+    height: 200%;
+    background-color: #fff;
+    background-repeat: no-repeat;
+    background-size: 50% 50%;
+    background-position: 0 0;
+    background-image: conic-gradient(red, yellow);
+    animation: rotate 2s linear infinite;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 6px;
+    top: 6px;
+    width: calc(100% - 12px);
+    height: calc(100% - 12px);
+    background: white;
+    border-radius: 5px;
+    animation: opacityChange 1s infinite alternate;
+  }
+}
+
+.col-ellipsis {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.offcanvas-backdrop {
+  &.fade:not(.show) {
+    z-index: -1;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 24px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555
+}

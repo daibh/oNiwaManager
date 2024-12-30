@@ -1,0 +1,15 @@
+@for (item of items; track $index) {
+  <div
+    aria-busy="true"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    role="progressbar"
+    tabindex="-1"
+    class="skeleton-loader"
+    aria-label="loading"
+    aria-valuetext="Loading..."
+    [class.circle]="appearance === 'circle'"
+    [class.pulse]="animation === 'pulse'"
+    [class.loader-progress]="animation === 'progress'">
+  </div>
+}

@@ -1,0 +1,56 @@
+<nav class="navbar">
+  <div class="container g-0 flex-column">
+    <a class="navbar-brand">
+      <img src="assets/images/oniwa-logo-64x64.png" alt="oNiwa">
+    </a>
+    <div class="align-self-start">
+      <ul class="navbar-nav flex-column">
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/']" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+            <i class="bi bi-speedometer2"></i>
+            <span>Thống kê</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/', 'credential']" routerLinkActive="active">
+            <i class="bi bi-person-walking"></i>
+            <span>Chứng thực</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/', 'auto-tour']" routerLinkActive="active">
+            <i class="bi bi-activity"></i>
+            <span>Tự động hóa</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/', 'management']" routerLinkActive="active">
+            <i class="bi bi-sliders"></i>
+            <span>Quản trị</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<nav class="navbar">
+  <div class="container g-0 flex-column">
+    <div class="align-self-start">
+      <ul class="navbar-nav flex-column">
+        <li class="nav-item">
+          <a class="nav-link nogap-left" href="javascript:void(0)">
+            <i class="bi bi-speedometer2"></i>
+            <span>Thông báo</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link nogap-left" [routerLink]="['/', 'profile']">
+            <i class="bi bi-person"></i>
+            <span>Admin</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

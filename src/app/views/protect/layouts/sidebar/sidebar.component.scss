@@ -1,0 +1,50 @@
+:host {
+  --width: var(--sb-width, 200px);
+  --padding-left: var(--sb-padding-left, 0.5rem);
+  --padding-right: var(--sb-padding-right, 0.5rem);
+  --color: var(--sb-color, rgb(0, 0, 0));
+  --bg-color: var(--sb-bg-color, rgb(184, 193, 202));
+  --active-color: var(--sb-active-color, #f04c00);
+  --icon-spacing: var(--sb-icon-spacing, 0.5rem);
+  --box-shadow: 0 4px 2px 0 rgba(0, 0, 0, 0.1), 0 2px 20px 0 rgba(0, 0, 0, 0.1);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 0 0 var(--width);
+  height: 100%;
+  background-color: var(--bg-color);
+  box-shadow: var(--box-shadow);
+  z-index: 2;
+}
+
+.navbar {
+  --bs-navbar-color: var(--color);
+  --bs-navbar-active-color: var(--active-color);
+  --bs-navbar-hover-color: var(--active-color);
+}
+
+.navbar-nav {
+  .nav-link {
+    padding-right: var(--padding-right);
+    padding-left: var(--padding-left);
+    border-left: 4px solid transparent;
+
+    &.nogap-left {
+      border-left: 0;
+      padding-left: calc(var(--padding-left) + 4px);
+    }
+
+    .bi + span {
+      margin-left: var(--icon-spacing);
+    }
+    
+    &.active {
+      border-left-color: var(--active-color);
+    }
+
+    &:hover {
+      border-left-color: var(--active-color);
+    }
+  }
+}

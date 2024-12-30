@@ -1,0 +1,32 @@
+<div class="form-wrapper" [class.on-checking]="isValidating()">
+  <div class="form-virtual"></div>
+  <div class="form-model">
+    <form [formGroup]="formGroup">
+      <div class="form-brand">
+        <img src="/assets/images/oniwa-logo-128x128.png" alt="oNiwa">
+      </div>
+      <div *ngIf="isError" class="form-control-error mb-4">
+        <span class="text-danger">{{error()}}</span>
+      </div>
+      <div class="form-floating-wrapper">
+        <input #u id="email" formControlName="email" type="text" class="form-control" [class.is-empty]="!!!u.value" (keydown.enter)="onSubmit()" />
+        <label for="email" data-placeholder="Username"></label>
+      </div>
+      <div *ngIf="formGroup.controls['email'].touched && formGroup.controls['email'].invalid"
+        class="form-control-error">
+        <span class="text-danger">Username không hợp lệ</span>
+      </div>
+      <div class="form-floating-wrapper mt-4">
+        <input #p id="password" formControlName="password" type="password" class="form-control" [class.is-empty]="!!!p.value" (keydown.enter)="onSubmit()" />
+        <label for="password" data-placeholder="Password"></label>
+      </div>
+      <div *ngIf="formGroup.controls['password'].touched && formGroup.controls['password'].invalid"
+        class="form-control-error">
+        <span class="text-danger">Password không hợp lệ</span>
+      </div>
+      <div class="row mt-4">
+        <button type="button" class="btn btn-login" (click)="onSubmit()">Đăng nhập</button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+:host {
+  --height: var(--ph-height, 40px);
+  --padding: var(--ph-padding, 0.25rem 1rem);
+  --bg-color: var(--ph-bg-color, #fff);
+  --color: var(--ph-color, #f04c00);
+  --box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+
+  display: flex;
+  width: 100%;
+  height: var(--height);
+  padding: var(--padding);
+  box-shadow: var(--box-shadow);
+  background-color: var(--bg-color);
+  z-index: 2;
+  position: relative;
+
+  .content-wrapper,
+  .content-left,
+  .content-right {
+    display: flex;
+    align-items: center;
+    align-self: center;
+  }
+
+  .content-wrapper {
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .content-title {
+    color: var(--color);
+  }
+
+  .bi {
+    color: var(--color);
+
+    &+span {
+      margin-left: 0.5rem;
+      color: var(--color);
+    }
+  }
+}

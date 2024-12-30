@@ -1,0 +1,14 @@
+<ul class="nav nav-tabs" role="tablist">
+  <ng-container *ngFor="let tab of tabPanels; index as idx">
+    <li class="nav-item" role="presentation">
+      <button type="button" role="tab" class="nav-link" (click)="selectPanel(idx)" [class.active]="idx === tabActiveIndex" [attr.aria-controls]="tab.title" [attr.aria-selected]="idx === tabActiveIndex">{{tab.title}}</button>
+    </li>
+  </ng-container>
+</ul>
+<div class="tab-content">
+  <ng-container *ngFor="let tab of tabPanels; index as idx">
+    <div class="tab-pane fade show active" *ngIf="idx === tabActiveIndex" role="tabpanel">
+      <ng-template [ngTemplateOutlet]="tab.contentTemplate"></ng-template>
+    </div>
+  </ng-container>
+</div>

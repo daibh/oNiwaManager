@@ -1,0 +1,35 @@
+<table class="table">
+  <thead>
+    <tr>
+      <th *ngFor="let column of columns" scope="col" [style.--column-align]="column.align" [class]="column.class" [title]="column.name"><span>{{column.name}}</span></th>
+    </tr>
+  </thead>
+  <tbody *ngIf="items.length; else emptyTpl">
+    <tr *ngFor="let item of items; index as idx">
+      <td *ngFor="let column of columns" [style.--column-align]="column.align" [class]="column.class">
+        <ng-container [ngTemplateOutlet]="isLoading ? loadingTpl : column.template" [ngTemplateOutletContext]="{ $implicit: item, index: idx }"></ng-container>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<ng-template #loadingTpl>
+  <div
+    aria-busy="true"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    role="progressbar"
+    tabindex="-1"
+    class="skeleton-loader loader-progress"
+    aria-label="loading"
+    aria-valuetext="Loading...">
+  </div>
+</ng-template>
+
+<ng-template #emptyTpl>
+  <tbody>
+    <tr>
+      <td [colSpan]="columns.length">Không có dữ liệu tương ứng</td>
+    </tr>
+  </tbody>
+</ng-template>

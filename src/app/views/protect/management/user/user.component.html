@@ -1,0 +1,37 @@
+<div class="section-filter mt-3">
+  <div class="row" [formGroup]="formGroup">
+    <div class="col-auto">
+      <label for="inputSearch" class="visually-hidden">Tìm kiếm</label>
+      <input id="inputSearch" type="text" class="form-control" formControlName="term" placeholder="Tìm kiếm" />
+    </div>
+    <div class="col-auto d-flex flex-fill justify-content-end">
+      <a class="btn btn-primary" [routerLink]="['/', 'management', 'create-user']">
+        <i class="bi bi-plus"></i>
+        <span>Tạo mới</span>
+      </a>
+    </div>
+  </div>
+</div>
+<div class="section-content mt-3">
+  <onw-table [isLoading]="isLoading()" [items]="data().items">
+    <ng-template let-item tableColumn="#">
+      <input class="form-check-input" type="checkbox" />
+    </ng-template>
+    <ng-template let-item tableColumn="">
+      <img [src]="item.imageSrc" width="40" class="icon-extension" />
+    </ng-template>
+    <ng-template let-item tableColumn="Tên">
+      {{item.name}}
+    </ng-template>
+    <ng-template let-item tableColumn="Tài khoản">
+      {{item.username}}
+    </ng-template>
+    <ng-template let-item tableColumn="Email">
+      {{item.email}}
+    </ng-template>
+    <ng-template let-item tableColumn="Cập nhật">
+      {{item.lastModified | date: 'dd/MM/yyyy'}}
+    </ng-template>
+  </onw-table>
+  <onw-pagination [isLoading]="isLoading()" [totalRecords]="data().totalRecords" [itemsPerPage]="10" [currentPage]="page" (pageChange)="onPageChanged($event)"></onw-pagination>
+</div>

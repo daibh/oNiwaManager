@@ -1,0 +1,21 @@
+<nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a [routerLink]="['/']">Trang chủ</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Quản trị hệ thống</li>
+  </ol>
+</nav>
+
+<div class="feature-list mt-3">
+  <onw-tabset [(tabActiveIndex)]="activeSection">
+    <onw-tab-panel title="Tài khoản" [tabIndex]="0">
+      <ng-template tabContent>
+        <onw-user></onw-user>
+      </ng-template>
+    </onw-tab-panel>
+  </onw-tabset>
+</div>
+
+<div class="detail offcanvas offcanvas-end show section-{{activeSection}}" [class.hiding]="!isShowOutlet">
+  <router-outlet />
+</div>
+<div class="offcanvas-backdrop fade" [class.show]="isShowOutlet"></div>

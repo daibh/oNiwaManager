@@ -1,0 +1,54 @@
+@if(isLoading) {
+  <div
+    aria-busy="true"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    role="progressbar"
+    tabindex="-1"
+    class="skeleton-loader loader-progress"
+    aria-label="loading"
+    aria-valuetext="Loading...">
+  </div>
+}
+@else if (totalPages > 0) {
+  <nav aria-label="Page navigation example">
+    <ul class="pagination">
+      <!-- First, Prev Page Button -->
+      @if (currentPage !== 1) {
+        <ng-container [ngTemplateOutlet]="pageItemTpl" [ngTemplateOutletContext]="{ $implicit:  1, pageLabel: '<< First' }"></ng-container>
+        <ng-container [ngTemplateOutlet]="pageItemTpl" [ngTemplateOutletContext]="{ $implicit:  currentPage - 1, pageLabel: '< Prev' }"> </ng-container>
+      }
+  
+      <!-- Page Number Buttons -->
+      @for (page of displayedPages; track page) {
+        <ng-container [ngTemplateOutlet]="pageItemTpl" [ngTemplateOutletContext]="{ $implicit: page !== '...' ? page : undefined }"> </ng-container>
+      }
+  
+      <!-- Next, Last Page Button -->
+      @if (currentPage !== totalPages) {
+        <ng-container [ngTemplateOutlet]="pageItemTpl" [ngTemplateOutletContext]="{ $implicit: currentPage + 1, pageLabel: 'Next >' }"></ng-container>
+        <ng-container [ngTemplateOutlet]="pageItemTpl" [ngTemplateOutletContext]="{ $implicit: totalPages, pageLabel: 'Last >>' }"> </ng-container>
+      }
+    </ul>
+  </nav>
+}
+@else {}
+
+<ng-template #pageItemTpl let-pageNumber let-pageLabel="pageLabel">
+  <li class="page-item" [class.active]="currentPage === pageNumber">
+    @if (pageNumber) {
+      <a class="page-link" (click)="onPageChange(pageNumber)">
+        <ng-container [ngTemplateOutlet]="pageButtonTemplate || defaultButton" [ngTemplateOutletContext]="{ $implicit: pageNumber, pageLabel: pageLabel }"></ng-container>
+      </a>
+    }
+    @else {
+      <!-- Display ellipsis as '...' when needed -->
+      <span>...</span>
+    }
+  </li>
+</ng-template>
+
+<!-- Default Button Template -->
+<ng-template #defaultButton let-pageNumber let-pageLabel="pageLabel">
+  <span>{{ pageLabel ?? pageNumber }}</span>
+</ng-template>

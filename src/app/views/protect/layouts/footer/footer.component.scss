@@ -1,0 +1,70 @@
+:host {
+  --height: var(--pf-height, 40px);
+  --padding: var(--pf-padding, 0.125rem 1rem);
+  --bg-color: var(--pf-bg-color, #fff);
+  --color: var(--pf-color, rgba(0, 174, 255, 1));
+  --box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  width: 100%;
+  height: var(--height);
+  padding: var(--padding);
+  box-shadow: var(--box-shadow);
+  background-color: var(--bg-color);
+
+  .content-wrapper,
+  .content-left,
+  .content-right {
+    display: flex;
+    align-items: center;
+    align-self: center;
+  }
+
+  .content-wrapper {
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .bi {
+    color: var(--color);
+
+    &+span {
+      margin-left: 0.5rem;
+      color: var(--color);
+    }
+  }
+
+  .btn-action {
+    --bs-btn-border-radius: 0.5rem;
+    --bs-btn-color: var(--action-color, var(--color));
+    --bs-btn-border-color: var(--bs-btn-color);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--bs-btn-color);
+    --bs-btn-hover-border-color: var(--bs-btn-color);
+    --bs-btn-focus-shadow-rgb: 13, 110, 253;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--bs-btn-color);
+    --bs-btn-active-border-color: var(--bs-btn-color);
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: var(--bs-btn-color);
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: var(--bs-btn-color);
+    --bs-gradient: none;
+
+    padding: 0.125rem 0.75rem;
+
+    & + * {
+      margin-left: 0.5rem;
+    }
+
+    .bi {
+      color: currentColor;
+  
+      &+span {
+        color: currentColor;
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a [routerLink]="['/']">Trang chủ</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Thống kê</li>
+  </ol>
+</nav>
+
+<div class="mt-3">
+  <div class="row">
+    <div class="col-auto">
+      <a (click)="onCreateUser($event)" class="btn btn-sm btn-primary">
+        <i class="bi bi-plus"></i>
+        <span>Create User</span>
+      </a>
+      <a (click)="onPostToGroup($event)" class="btn btn-sm btn-secondary ms-3">
+        <i class="bi bi-plus"></i>
+        <span>Post to group</span>
+      </a>
+      <a (click)="onAutomation($event)" class="btn btn-sm btn-secondary ms-3">
+        <i class="bi bi-plus"></i>
+        <span>Automation</span>
+      </a>
+    </div>
+  </div>
+</div>
