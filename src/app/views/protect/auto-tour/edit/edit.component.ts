@@ -1,19 +1,18 @@
 import { Component, inject } from "@angular/core";
-import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
+import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
 import { RouterLink } from "@angular/router";
 import { TourService } from "../tour.service";
 import { isDefined } from "@share/operators/common.operator";
-import { LowerCasePipe } from "@angular/common";
+import { StageComponent } from "./components/stage/stage.component";
 
 @Component({
   selector: 'onw-auto-tour-edit',
   templateUrl: './edit.component.html',
   styleUrl: './edit.component.scss',
-  standalone: true,
   imports: [
     RouterLink,
     ReactiveFormsModule,
-    LowerCasePipe
+    StageComponent
   ],
   providers: []
 })
@@ -56,11 +55,12 @@ export class EditComponent {
     message: 'Mô tả',
     method: 'Phương thức',
     data: 'Dữ liệu',
-    options: 'Bổ sung'
+    options: 'Bổ sung',
+    name: 'Tên biến'
   };
 
   readonly complexControlDefinition: { [key: string]: { [key: string]: { [key: string]: string[] } } } = {
-    make: {
+    Make: {
       data: {
         text: ['value'],
         variable: ['name'],
@@ -70,7 +70,7 @@ export class EditComponent {
   };
 
   isDirty = false;
-  isComplexControl = (stage: string, control: string) => isDefined(this.complexControlDefinition[stage]) && isDefined(this.complexControlDefinition[stage][control]);
+  isComplexControl = (stage: string, control: string) => isDefined(this.complexControlDefinition[stage]?.[control]);
   complexControlItems = (stage: string, control: string) => this.isComplexControl(stage, control) ? Object.keys(this.complexControlDefinition[stage][control]) : [];
   complexControlItemDetail = (stage: string, control: string, type: string) => this.isComplexControl(stage, control) ? this.complexControlDefinition[stage][control][type] : []
 
@@ -88,67 +88,11 @@ export class EditComponent {
   }
 
   addStage(): void {
-    this.stages.push(
-      this._fb.group({
-        type: ['', Validators.required],
-        name: ['', Validators.required],
-        endpoint: [''],
-        stageName: [''],
-        when: [''],
-        selector: [''],
-        timeOnSeconds: [0],
-        repeatOn: [''],
-        text: [''],
-        to: [''],
-        as: [''],
-        leftOperand: [''],
-        operator: [''],
-        rightOperand: [''],
-        category: [0],
-        value: [],
-        collection: [''],
-        indicator: [''],
-        from: [''],
-        target: [''],
-        message: [''],
-        method: [''],
-        data: [''],
-        options: ['']
-      })
-    );
+    this.stages.push(new FormControl({ type: 'Navigate', name: '', endpoint: '' }));
   }
 
   removeStage(index: number): void {
     this.stages.removeAt(index);
-  }
-
-  stageSpecificControls(stageType: string): string[] {
-    switch (stageType) {
-      case 'Navigate':
-        return ['endpoint'];
-      case 'Jump':
-        return ['stageName', 'when'];
-      case 'Wait':
-        return ['selector', 'timeOnSeconds'];
-      case 'Touch':
-        return ['selector', 'repeatOn', 'timeOnSeconds'];
-      case 'Focus':
-        return ['selector'];
-      case 'Input':
-        return ['selector', 'text'];
-      case 'Scroll':
-        return ['selector'];
-      case 'Extract':
-        return ['selector', 'to', 'as', 'category'];
-      case 'Make':
-        return ['data', 'to', 'as'];
-      case 'Notify':
-        return ['from', 'target', 'message'];
-      case 'Invoke':
-        return ['method', 'data', 'options'];
-      default:
-        return [];
-    }
   }
 
   onSave($event: MouseEvent): void {

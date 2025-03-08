@@ -1,0 +1,74 @@
+<div class="row" [formGroup]="formGroup">
+  <div class="col-12">
+    <div class="row mt-2">
+      <div class="col-3 align-content-center">Loại</div>
+      <div class="col-9">
+        <select class="form-select" formControlName="ctype" (change)="onMakeTypeChanged()">
+          @for (type of types; track $index) {
+          <option [value]="type.value">{{ type.label }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <ng-template #inputCtrlTpl let-control let-label="label" let-placeholder="placeholder" let-type="type">
+      <div class="row mt-2">
+        <div class="col-3 align-content-center">
+          {{ label }}
+        </div>
+        <div class="col-9">
+          <input [type]="type ?? 'text'" class="form-control" [formControlName]="control" [placeholder]="placeholder ?? label">
+        </div>
+      </div>
+    </ng-template>
+
+    <ng-template #editorCtrlTpl let-control let-label="label" let-placeholder="placeholder" let-type="type">
+      <div class="row mt-2">
+        <div class="col-3 align-content-center">
+          {{ label }}
+        </div>
+        <div class="col-9">
+          <!-- <input [type]="type ?? 'text'" class="form-control" [formControlName]="control" [placeholder]="label"> -->
+           <textarea class="form-control" [formControlName]="control" [placeholder]="placeholder ?? label" rows="5"></textarea>
+        </div>
+      </div>
+    </ng-template>
+    
+    <ng-template #selectCtrlTpl let-control let-label="label" let-placeholder="placeholder" let-type="type" let-items="items">
+      <div class="row mt-2">
+        <div class="col-3 align-content-center">
+          {{ label }}
+        </div>
+        <div class="col-9">
+          <select class="form-select" [formControlName]="control">
+            @if(placeholder) {
+              <option disabled>{{ placeholder }}</option>
+            }
+            @for (item of items; track $index) {
+            <option [value]="item.value">{{ item.label }}</option>
+            }
+          </select>
+        </div>
+      </div>
+    </ng-template>
+
+    <!-- Using @switch for dynamic fields -->
+    @switch (type) {
+    @case ('text') {
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'value', label: 'Giá trị' }"></ng-container>
+    }
+    @case ('variable') {
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'name', label: 'Tham chiếu' }"></ng-container>
+    }
+    @case ('script') {
+      <ng-container [ngTemplateOutlet]="editorCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'script', label: 'Kịch bản', placeholder: placeholders['script'] }"></ng-container>
+      <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'arguments', label: 'Tham chiếu', placeholder: placeholders['arguments'] }"></ng-container>
+    }
+    @case ('expression') {
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'leftOperand', label: 'Toán hạng trái' }"></ng-container>
+    <ng-container [ngTemplateOutlet]="selectCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'operator', label: 'Toán tử', items: operators }"></ng-container>
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'rightOperand', label: 'Toán hạng phải' }"></ng-container>
+    }
+    }
+  </div>
+</div>

@@ -5,10 +5,9 @@ import { Component, Input, Output, EventEmitter, ContentChild, TemplateRef } fro
   selector: 'onw-pagination',
   templateUrl: './pagination.component.html',
   styleUrls: ['./pagination.component.scss'],
-  standalone: true,
   imports: [
     NgTemplateOutlet
-]
+  ]
 })
 export class PaginationComponent {
   @Input() totalRecords: number = 0; // Total number of items in the dataset

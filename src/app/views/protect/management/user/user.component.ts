@@ -15,7 +15,6 @@ import { PaginationComponent } from "@share/components";
   selector: 'onw-user',
   templateUrl: './user.component.html',
   styleUrl: './user.component.scss',
-  standalone: true,
   imports: [
     RouterLink,
     ReactiveFormsModule,
@@ -62,7 +61,7 @@ export class UserComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.formGroup.patchValue({ term: ''});
+    this.formGroup.patchValue({ term: '' });
   }
 
   private _loadData(): void {

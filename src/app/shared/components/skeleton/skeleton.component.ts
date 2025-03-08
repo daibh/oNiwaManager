@@ -5,7 +5,6 @@ import { Component, Input } from "@angular/core";
   selector: 'onw-skeleton',
   templateUrl: './skeleton.component.html',
   styleUrl: './skeleton.component.scss',
-  standalone: true,
   imports: []
 })
 export class SkeletonComponent {

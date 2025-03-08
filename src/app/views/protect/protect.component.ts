@@ -68,7 +68,6 @@ export const routes: Routes = [
       }
     }
   `,
-  standalone: true,
   imports: [
     HeaderComponent,
     SidebarComponent,

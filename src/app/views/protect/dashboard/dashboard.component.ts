@@ -7,7 +7,6 @@ import { UserService } from "src/app/views/protect/management/user/user.service"
   selector: 'onw-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
-  standalone: true,
   imports: [
     RouterLinkWithHref
   ]
@@ -15,7 +14,7 @@ import { UserService } from "src/app/views/protect/management/user/user.service"
 export class DashboardComponent {
   private readonly _signalService = inject(SignalrService);
   private readonly _userService = inject(UserService);
-  
+
   onCreateUser($event: MouseEvent): void {
     $event.preventDefault();
     $event.stopPropagation();

@@ -4,7 +4,6 @@ import { Component } from "@angular/core";
   selector: 'onw-footer',
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
-  standalone: true,
   imports: [],
   providers: []
 })

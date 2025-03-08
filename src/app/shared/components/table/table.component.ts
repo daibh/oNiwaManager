@@ -6,7 +6,6 @@ import { TableColumnDirective } from "./table-column.directive";
   selector: 'onw-table',
   templateUrl: './table.component.html',
   styleUrl: './table.component.scss',
-  standalone: true,
   imports: [
     NgIf,
     NgFor,

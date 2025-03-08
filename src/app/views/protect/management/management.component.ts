@@ -11,7 +11,6 @@ import { UserComponent } from "./user/user.component";
   selector: 'onw-management',
   templateUrl: './management.component.html',
   styleUrl: './management.component.scss',
-  standalone: true,
   imports: [
     RouterLinkWithHref,
     ReactiveFormsModule,

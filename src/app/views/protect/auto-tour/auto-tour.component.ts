@@ -14,7 +14,6 @@ import { Tour } from "./tour.model";
   selector: 'onw-auto-tour',
   templateUrl: './auto-tour.component.html',
   styleUrl: './auto-tour.component.scss',
-  standalone: true,
   imports: [
     RouterLinkWithHref,
     ReactiveFormsModule,

@@ -6,7 +6,6 @@ import { AuthFacade } from "@core/facades";
   selector: 'onw-sidebar',
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss',
-  standalone: true,
   imports: [
     RouterLink,
     RouterLinkActive

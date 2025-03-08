@@ -1,0 +1,121 @@
+<div class="row" [formGroup]="formGroup">
+  <div class="col-12">
+    <div class="row">
+      <!-- <div class="col-3 align-content-center">Loại</div> -->
+      <div class="col-12">
+        <div class="row">
+          <div class="col align-content-center d-flex stage-type">
+            <i class="bi bi-arrow-right-circle align-content-around"></i>
+            <select class="form-select shadow-none border-0" formControlName="type" (change)="onStageTypeChanged()">
+              @for(type of stageTypes; track $index) {
+              <option [value]="type.value">{{ type.label }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-auto ms-auto align-content-end">
+            <button class="btn btn-sm btn-link text-decoration-none stage-remove" type="button" (click)="remove.emit()">
+              <i class="bi bi-trash3 small me-2"></i>
+              <span>Xóa</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-4">
+      <div class="col-3 align-content-center">Tên</div>
+      <div class="col-9">
+        <input type="text" class="form-control" formControlName="name" placeholder="Tên bối cảnh">
+      </div>
+    </div>
+
+    <ng-template #inputCtrlTpl let-control let-label="label" let-placeholder="placeholder" let-type="type">
+      <div class="row mt-2">
+        <div class="col-3 align-content-center">
+          {{ label }}
+        </div>
+        <div class="col-9">
+          <input [type]="type ?? 'text'" class="form-control" [formControlName]="control" [placeholder]="placeholder ?? label">
+        </div>
+      </div>
+    </ng-template>
+
+    <ng-template #selectCtrlTpl let-control let-label="label" let-placeholder="placeholder" let-type="type" let-items="items">
+      <div class="row mt-2">
+        <div class="col-3 align-content-center">
+          {{ label }}
+        </div>
+        <div class="col-9">
+          <select class="form-select" [formControlName]="control">
+            @if(placeholder) {
+              <option disabled>{{ placeholder }}</option>
+            }
+            @for (item of items; track $index) {
+            <option [value]="item.value">{{ item.label }}</option>
+            }
+          </select>
+        </div>
+      </div>
+    </ng-template>
+
+    <ng-template #complexCtrlTpl let-control>
+      @switch (control) {
+        @case ('data') {
+          <onw-stage-make [formControlName]="control"></onw-stage-make>
+        }
+      }
+    </ng-template>
+
+    <!-- Using @switch for dynamic fields -->
+    @switch (formGroup.get('type')?.value) {
+    @case ('Navigate') {
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'endpoint', label: 'Endpoint' }"></ng-container>
+    }
+    @case ('Jump') {
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'stageName', label: 'Stage name' }"></ng-container>
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'when', label: 'When' }"></ng-container>
+    }
+    @case ('Wait') {
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'selector', label: 'Selector' }"></ng-container>
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'timeOnSeconds', label: 'Time on seconds', type: 'number' }"></ng-container>
+    }
+    @case ('Touch') {
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'selector', label: 'Selector' }"></ng-container>
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'repeatOn', label: 'Repeat on' }"></ng-container>
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'timeOnSeconds', label: 'Time on seconds', type: 'number' }"></ng-container>
+    }
+    @case ('Focus') {
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'selector', label: 'Selector' }"></ng-container>
+    }
+    @case ('Input') {
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'selector', label: 'Selector' }"></ng-container>
+    <ng-container *ngTemplateOutlet="inputCtrlTpl; context: { $implicit: 'text', label: 'Text' }"></ng-container>
+    }
+    @case ('Scroll') {
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'selector', label: 'Selector' }"></ng-container>
+    }
+    @case ('Extract') {
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'selector', label: 'Selector' }"></ng-container>
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'to', label: 'To' }"></ng-container>
+    <ng-container [ngTemplateOutlet]="selectCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'as', label: 'As', items: transforms() }"></ng-container>
+    <ng-container [ngTemplateOutlet]="selectCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'category', label: 'Category', items: categories() }"></ng-container>
+    }
+    @case ('Make') {
+    <ng-container [ngTemplateOutlet]="complexCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'data', label: 'Data' }"></ng-container>
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'to', label: 'To', placeholder: placeholders['to'] }"></ng-container>
+    <ng-container [ngTemplateOutlet]="selectCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'as', label: 'As', items: transforms() }"></ng-container>
+    }
+    @case ('Notify') {
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'from', label: 'From' }"></ng-container>
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'target', label: 'Target' }"></ng-container>
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'message', label: 'Message' }"></ng-container>
+    }
+    @case ('Invoke') {
+    <ng-container [ngTemplateOutlet]="selectCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'method', label: 'Method', items: methods() }"></ng-container>
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'data', label: 'Data' }"></ng-container>
+    <ng-container [ngTemplateOutlet]="inputCtrlTpl" [ngTemplateOutletContext]="{ $implicit: 'options', label: 'Options' }"></ng-container>
+    }
+    }
+
+  </div>
+</div>

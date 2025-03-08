@@ -7,7 +7,6 @@ import { AuthFacade } from "@core/facades";
   selector: 'onw-login',
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
-  standalone: true,
   imports: [NgIf, ReactiveFormsModule]
 })
 export class LoginComponent {

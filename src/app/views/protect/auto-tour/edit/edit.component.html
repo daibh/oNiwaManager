@@ -3,9 +3,9 @@
   <a class="btn-close" [routerLink]="['/', 'auto-tour']"></a>
 </div>
 <hr />
-<div class="offcanvas-body p-4 pt-0">
+<div class="offcanvas-body overflow-hidden p-4 pt-0">
   <div class="row py-1">
-    <div class="col-4">
+    <div class="col-12">
       <div [formGroup]="formGroup" class="row" [class.validated]="isDirty">
         <div class="col">
           <div class="row">
@@ -19,7 +19,7 @@
             <div class="col-12">
               <div class="row">
                 <div class="col-auto align-content-center">
-                  <h3>Bối cảnh</h3>
+                  <h5>Bối cảnh</h5>
                 </div>
                 <div class="col-auto ms-auto">
                   <button class="btn btn-sm btn-secondary" type="button" (click)="addStage()">
@@ -31,57 +31,13 @@
             </div>
             <div class="col-12 overflow-x-auto py-1" [style.maxHeight]="'calc(100vh - 280px)'" formArrayName="stages">
               @for(stage of stages.controls; track $index) {
-              <div class="row mb-3" [formGroupName]="$index">
-                <div class="col-12">
-                  <div class="row">
-                    <div class="col-3 align-content-center">Loại</div>
-                    <div class="col-9">
-                      <div class="row">
-                        <div class="col-auto align-content-center">
-                          <select class="form-select" formControlName="type" (change)="stage.get('type')!.updateValueAndValidity()">
-                            @for(type of stageTypes; track $index) {
-                            <option [value]="type.value">{{ type.label }}</option>
-                            }
-                          </select>
-                        </div>
-                        <div class="col-auto ms-auto align-content-center">
-                          <button class="btn btn-sm btn-danger" type="button" (click)="removeStage($index)">
-                            <i class="bi bi-trash3 small"></i>
-                            <span>Xóa</span>
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="row mt-2">
-                    <div class="col-3 align-content-center">Tên</div>
-                    <div class="col-9">
-                      <input type="text" class="form-control" formControlName="name" placeholder="Tên bối cảnh">
-                    </div>
-                  </div>
-
-                  <!-- @let stageName = stage.get('type')!.value | lowercase; -->
-                  @for(control of stageSpecificControls(stage.get('type')!.value); track $index) {
-                    @if(isComplexControl(stage.get('type')!.value | lowercase, control)) {
-                      
-                    }
-                    @else {
-                      <div class="row mt-2">
-                        <div class="col-3 align-content-center">
-                          {{ controls[control] }}
-                        </div>
-                        <div class="col-9">
-                          <input type="text" class="form-control" [formControlName]="control" [placeholder]="controls[control]">
-                        </div>
-                      </div>
-                    }
-                  }
-                </div>
-              </div>
+                @if ($index > 0) {
+                 <i class="bi bi-arrow-down-circle d-flex justify-content-center pt-3"></i> 
+                }
+                <onw-stage [formControlName]="$index" (remove)="removeStage($index)"></onw-stage>
               }
             </div>
-            <hr />
+            <hr class="mt-3" />
             <div class="row">
               <div class="col-auto">
                 <button class="btn btn-primary" (click)="onSave($event)">
@@ -93,8 +49,8 @@
           </div>
         </div>
       </div>
-      <div class="col-auto">
+    </div>
+    <div class="col-auto">
 
-      </div>
     </div>
   </div>

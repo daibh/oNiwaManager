@@ -6,7 +6,6 @@ import { TabPanelComponent } from "./tab-panel/tab-panel.component";
   selector: 'onw-tabset',
   templateUrl: './tabset.component.html',
   styleUrl: 'tabset.component.scss',
-  standalone: true,
   imports: [
     NgFor,
     NgIf,

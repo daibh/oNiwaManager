@@ -1,6 +1,5 @@
 import { Component, ContentChild, Input, TemplateRef, ViewChild } from "@angular/core";
 import { TabContentDirective } from "./tab-content.directive";
-import { NgIf, NgTemplateOutlet } from "@angular/common";
 
 @Component({
   selector: 'onw-tab-panel',
@@ -8,12 +7,7 @@ import { NgIf, NgTemplateOutlet } from "@angular/common";
     <ng-template>
       <ng-content></ng-content>
     </ng-template>
-  `,
-  standalone: true,
-  imports: [
-    NgIf,
-    NgTemplateOutlet
-  ]
+  `
 })
 export class TabPanelComponent {
   @Input() title!: string;
