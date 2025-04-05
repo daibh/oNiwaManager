@@ -1,0 +1,39 @@
+<div class="section-wrapper">
+  <div class="row">
+    <div class="col-12">
+      <div class="section-filter mt-3">
+        <div class="row" [formGroup]="formGroup">
+          <div class="col-auto d-flex flex-fill justify-content-end">
+            <a class="btn btn-primary" [routerLink]="['/', 'management', 'edit-browser-profile',]">
+              <i class="bi bi-plus"></i>
+              <span>Create profile</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="section-content mt-3">
+        <onw-table [isLoading]="isLoadingProfile()" [items]="profileData().items">
+          <ng-template let-item tableColumn="#">
+            <input class="form-check-input" type="checkbox" />
+          </ng-template>
+          <ng-template let-item tableColumn="Name">
+            {{item.name}}
+          </ng-template>
+          <ng-template let-item tableColumn="Data Path">
+            {{item.userDataPath}}
+          </ng-template>
+          <ng-template let-item tableColumn="Proxy">
+            {{item.proxyId || 'None'}}
+          </ng-template>
+          <ng-template let-item tableColumn="Created At">
+            {{item.createdAt | date: 'dd/MM/yyyy'}}
+          </ng-template>
+          <ng-template let-item tableColumn="Last Modified">
+            {{item.lastModified | date: 'dd/MM/yyyy'}}
+          </ng-template>
+        </onw-table>
+        <onw-pagination [isLoading]="isLoadingProfile()" [totalRecords]="profileData().totalRecords" [itemsPerPage]="10" [currentPage]="page" (pageChange)="onPageChanged($event)"></onw-pagination>
+      </div>
+    </div>
+  </div>
+</div>

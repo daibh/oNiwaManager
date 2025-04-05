@@ -1,0 +1,64 @@
+em+em {
+  &::before {
+    content: '|';
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0.5rem;
+  }
+}
+
+.wait {
+  color: darkslategrey;
+}
+
+.completed {
+  color: green;
+}
+
+.refresh {
+  animation: spin 2s linear infinite;
+}
+
+.inprogress {
+  min-width: 120px;
+  color: red;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  font-family: monospace;
+  animation: fade 1.5s infinite;
+
+  &.status {
+    &::after {
+      content: '';
+      animation: dots 1.5s steps(1) infinite;
+    }
+  }
+}
+
+@keyframes typing {
+  0% {
+    width: 0;
+  }
+
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes dots {
+  0% { content: "."; }
+  33% { content: ".."; }
+  66% { content: "..."; }
+}
+
+@keyframes fade {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 1; }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); opacity: 1; }
+  50% { opacity: 0.3; }
+  100% { transform: rotate(360deg); opacity: 1; }
+}

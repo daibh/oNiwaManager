@@ -93,6 +93,11 @@ html {
   }
 }
 
+.ng-dirty.ng-invalid .cm-scroller {
+  border: 1px solid var(--bs-form-invalid-border-color);
+  outline-color: var(--bs-form-invalid-border-color);
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;

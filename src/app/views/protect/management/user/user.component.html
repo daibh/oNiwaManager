@@ -17,9 +17,6 @@
     <ng-template let-item tableColumn="#">
       <input class="form-check-input" type="checkbox" />
     </ng-template>
-    <ng-template let-item tableColumn="">
-      <img [src]="item.imageSrc" width="40" class="icon-extension" />
-    </ng-template>
     <ng-template let-item tableColumn="Tên">
       {{item.name}}
     </ng-template>
@@ -29,7 +26,10 @@
     <ng-template let-item tableColumn="Email">
       {{item.email}}
     </ng-template>
-    <ng-template let-item tableColumn="Cập nhật">
+    <ng-template let-item tableColumn="Created At">
+      {{item.createdAt | date: 'dd/MM/yyyy'}}
+    </ng-template>
+    <ng-template let-item tableColumn="Last Modified">
       {{item.lastModified | date: 'dd/MM/yyyy'}}
     </ng-template>
   </onw-table>

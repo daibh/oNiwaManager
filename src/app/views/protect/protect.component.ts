@@ -1,15 +1,20 @@
-import { Component } from "@angular/core";
+import { Component, inject, OnInit } from "@angular/core";
 import { RouterOutlet, Routes } from "@angular/router";
 import { FooterComponent, HeaderComponent, SidebarComponent } from "./layouts";
 
 import { route as dashboardRoute } from './dashboard/dashboard.routing';
-import { route as autoTourRoute } from './auto-tour/auto-tour.routing';
+import { route as workflowRoute } from './workflow/workflow.routing';
+import { route as taskSchedulerRoute } from './task-scheduler/task-scheduler.routing';
 import { route as managementRoute } from './management/management.routing';
+import { route as jobsRoute } from './jobs/jobs.routing';
+import { ProtectedService } from "./protected.service";
 
 export const routes: Routes = [
   dashboardRoute,
-  autoTourRoute,
-  managementRoute
+  workflowRoute,
+  taskSchedulerRoute,
+  managementRoute,
+  jobsRoute
 ];
 
 @Component({
@@ -74,8 +79,12 @@ export const routes: Routes = [
     FooterComponent,
     RouterOutlet
   ],
-  providers: []
+  providers: [ProtectedService]
 })
-export class ProtectComponent {
+export class ProtectComponent implements OnInit {
+  private readonly _protectedService = inject(ProtectedService);
 
+  ngOnInit(): void {
+    this._protectedService.loadClients();
+  }
 }

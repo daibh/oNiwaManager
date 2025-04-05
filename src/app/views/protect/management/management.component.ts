@@ -6,6 +6,10 @@ import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { tap } from "rxjs";
 import { TabContentDirective, TabPanelComponent, TabsetComponent } from "@share/components";
 import { UserComponent } from "./user/user.component";
+import { BrowserComponent } from "./browser/browser.component";
+import { BrowserService } from "./browser/browser.service";
+import { ExtensionComponent } from "./extension/extension.component";
+import { ExtensionService } from "./extension/extension.service";
 
 @Component({
   selector: 'onw-management',
@@ -18,9 +22,11 @@ import { UserComponent } from "./user/user.component";
     TabsetComponent,
     TabPanelComponent,
     TabContentDirective,
-    UserComponent
+    UserComponent,
+    BrowserComponent,
+    ExtensionComponent
   ],
-  providers: []
+  providers: [BrowserService, ExtensionService]
 })
 export class ManagementComponent {
   private readonly _activatedRoute = inject(ActivatedRoute);

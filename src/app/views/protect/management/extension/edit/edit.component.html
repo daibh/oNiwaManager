@@ -1,0 +1,39 @@
+<div class="offcanvas-header px-4 pb-0">
+  <h5 class="offcanvas-title">Edit Browser Profile</h5>
+  <a class="btn-close" [routerLink]="['/', 'management']"></a>
+</div>
+<hr />
+<div class="offcanvas-body overflow-hidden p-4 pt-0">
+  <div class="row py-1">
+    <div class="col-12">
+      <div [formGroup]="formGroup" class="row" [class.validated]="isDirty()">
+        <div class="col">
+          <div class="row">
+            <div class="col-3 align-content-center">Name</div>
+            <div class="col-9">
+              <input type="text" class="form-control" formControlName="name" placeholder="Name">
+            </div>
+          </div>
+          <hr />
+          <div class="row">
+            <div class="col-3 align-content-center">Identity</div>
+            <div class="col-9">
+              <input type="text" class="form-control" formControlName="identity" placeholder="Identity">
+            </div>
+          </div>
+          <hr />
+          <div class="row">
+            <div class="col-auto">
+              <button class="btn btn-primary" (click)="onSave($event)">
+                <i class="bi bi-save"></i>
+                <span>Lưu lại</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-auto">
+
+    </div>
+  </div>

@@ -1,0 +1,56 @@
+<div class="offcanvas-header px-4 pb-0">
+  <h5 class="offcanvas-title">Thiết lập tiến trình</h5>
+  <a class="btn-close" [routerLink]="['/', 'task-scheduler']"></a>
+</div>
+<hr />
+<div class="offcanvas-body overflow-hidden p-4 pt-0">
+  <div class="row py-1">
+    <div class="col-12">
+      <div [formGroup]="formGroup" class="row" [class.validated]="isDirty()">
+        <div class="col">
+          <div class="row">
+            <div class="col-2 align-content-center">Name</div>
+            <div class="col-10">
+              <input type="text" class="form-control" formControlName="name" placeholder="Name">
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-2"></div>
+            <div class="col-10 d-flex gap-3">
+              <span class="align-content-center">Cookies</span>
+              <onw-ctrl-toggle formControlName="activeCookies"></onw-ctrl-toggle>
+              <span class="align-content-center ms-3">Mobile View</span>
+              <onw-ctrl-toggle formControlName="isMobile"></onw-ctrl-toggle>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-2 align-content-center">When Done</div>
+            <div class="col-10">
+              <onw-ctrl-segement [options]="whenCompletedOptions" formControlName="onCompleted"></onw-ctrl-segement>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-2 align-content-start">Workflows</div>
+            <div class="col-10">
+              <onw-ctrl-list [options]="workflowOptions()" formControlName="workflowIdList"></onw-ctrl-list>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-2 align-content-start">Profiles</div>
+            <div class="col-10">
+              <onw-ctrl-list [options]="profileOptions()" formControlName="profileIdList"></onw-ctrl-list>
+            </div>
+          </div>
+          <hr />
+          <div class="row">
+            <div class="col-auto">
+              <button class="btn btn-primary" (click)="onSave($event)">
+                <i class="bi bi-save"></i>
+                <span>Lưu lại</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,23 @@
+:host {
+  border: 1px solid var(--border-color);
+  border-right-width: 0;
+  padding: 0 20px;
+  display: block;
+  height: 100%;
+}
+
+.drag-drawflow {
+  line-height: 50px;
+  cursor: move;
+  user-select: none;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  gap: 8px;
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+}

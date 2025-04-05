@@ -1,0 +1,23 @@
+<div class="row" [formGroup]="formGroup">
+  <div class="col-12">
+    <div class="row">
+      <div class="col-12">
+        <div class="row">
+          <div class="col stage-type">
+            <i class="bi bi-arrow-right-circle align-content-around"></i>
+            <span>Router</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-12 mb-3">
+        <label class="form-label" [htmlFor]="`name-${controlName}-control`">Name</label>
+        <input [id]="`name-${controlName}-control`" type="text" class="form-control" formControlName="name" placeholder="Name">
+      </div>
+      <div class="col-12 mb-3">
+        <onw-ctrl-wayout [outputs]="value.outputs" [fixed]="true" formControlName="switchDefinitions"></onw-ctrl-wayout>
+      </div>
+    </div>
+  </div>
+</div>

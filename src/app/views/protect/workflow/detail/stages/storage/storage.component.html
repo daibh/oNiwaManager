@@ -1,0 +1,41 @@
+<div class="row" [formGroup]="formGroup">
+  <div class="col-12">
+    <div class="row">
+      <div class="col-12">
+        <div class="row">
+          <div class="col stage-type">
+            <i class="bi bi-arrow-right-circle align-content-around"></i>
+            <span>Storage</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-3 align-content-center">Name</div>
+      <div class="col-9">
+        <input type="text" class="form-control" formControlName="name" placeholder="Name">
+      </div>
+    </div>
+
+    <div class="row mt-3">
+      <div class="col-3 align-content-center">Type</div>
+      <div class="col-9">
+        <onw-ctrl-segement [options]="storeOptions" formControlName="storeType"></onw-ctrl-segement>
+      </div>
+    </div>
+
+    <div class="row mt-2">
+      <div class="col-3 align-content-center">Destination</div>
+      <div class="col-9">
+        <input class="form-control" formControlName="destination" [placeholder]="placeholder() || 'Destination'">
+      </div>
+    </div>
+
+    <div class="row mt-2">
+      <div class="col-3 align-content-center">Source script</div>
+      <div class="col-9">
+        <input class="form-control" formControlName="sourceScript" [placeholder]="placeholder() || 'Source script'">
+      </div>
+    </div>
+  </div>
+</div>

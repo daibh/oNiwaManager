@@ -7,9 +7,19 @@
 
 <div class="feature-list mt-3">
   <onw-tabset [(tabActiveIndex)]="activeSection">
-    <onw-tab-panel title="Tài khoản" [tabIndex]="0">
+    <onw-tab-panel title="Account" [tabIndex]="0">
       <ng-template tabContent>
         <onw-user></onw-user>
+      </ng-template>
+    </onw-tab-panel>
+    <onw-tab-panel title="Browser" [tabIndex]="1">
+      <ng-template tabContent>
+        <onw-browser></onw-browser>
+      </ng-template>
+    </onw-tab-panel>
+    <onw-tab-panel title="Extension" [tabIndex]="2">
+      <ng-template tabContent>
+        <onw-extension></onw-extension>
       </ng-template>
     </onw-tab-panel>
   </onw-tabset>

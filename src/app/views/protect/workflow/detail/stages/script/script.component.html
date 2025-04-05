@@ -1,0 +1,24 @@
+<div class="row" [formGroup]="formGroup">
+  <div class="col-12">
+    <div class="row">
+      <div class="col-12">
+        <div class="row">
+          <div class="col stage-type">
+            <i class="bi bi-arrow-right-circle align-content-around"></i>
+            <span>Script</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-12 mb-3">
+        <label class="form-label" [htmlFor]="`name-${controlName}-control`">Name</label>
+        <input [id]="`name-${controlName}-control`" type="text" class="form-control" formControlName="name" placeholder="Name">
+      </div>
+      <div class="col-12 mb-3">
+        <label class="form-label" [htmlFor]="`javaScript-${controlName}-control`">Java script</label>
+        <onw-ctrl-editor [id]="`javaScript-${controlName}-control`" formControlName="javaScript"></onw-ctrl-editor>
+      </div>
+    </div>
+  </div>
+</div>

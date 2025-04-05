@@ -1,0 +1,8 @@
+<div class="row g-0">
+  <div class="col-2">
+    <onw-drawflow-navigation></onw-drawflow-navigation>
+  </div>
+  <div class="col-10">
+    <onw-drawflow-chart [data]="data()" (nodeChange)="nodeChange.emit($event)"></onw-drawflow-chart>
+  </div>
+</div>

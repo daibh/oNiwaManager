@@ -1,0 +1,36 @@
+<div class="section-wrapper">
+  <div class="row">
+    <div class="col-12">
+      <div class="section-filter mt-3">
+        <div class="row" [formGroup]="formGroup">
+          <div class="col-auto d-flex flex-fill justify-content-end">
+            <a class="btn btn-primary" [routerLink]="['/', 'management', 'edit-extension',]">
+              <i class="bi bi-plus"></i>
+              <span>Create extension</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="section-content mt-3">
+        <onw-table [isLoading]="isLoadingExtension()" [items]="extensionData().items">
+          <ng-template let-item tableColumn="#">
+            <input class="form-check-input" type="checkbox" />
+          </ng-template>
+          <ng-template let-item tableColumn="Name">
+            {{item.name}}
+          </ng-template>
+          <ng-template let-item tableColumn="Identity">
+            {{item.identity}}
+          </ng-template>
+          <ng-template let-item tableColumn="Created At">
+            {{item.createdAt | date: 'dd/MM/yyyy'}}
+          </ng-template>
+          <ng-template let-item tableColumn="Last Modified">
+            {{item.lastModified | date: 'dd/MM/yyyy'}}
+          </ng-template>
+        </onw-table>
+        <onw-pagination [isLoading]="isLoadingExtension()" [totalRecords]="extensionData().totalRecords" [itemsPerPage]="10" [currentPage]="page" (pageChange)="onPageChanged($event)"></onw-pagination>
+      </div>
+    </div>
+  </div>
+</div>

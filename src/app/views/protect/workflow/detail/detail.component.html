@@ -1,0 +1,65 @@
+<div class="offcanvas-header px-4 pb-0">
+  <h5 class="offcanvas-title">Workflow configuration</h5>
+  <div class="offcanvas-close">
+    <button class="btn btn-outline-primary" [class.disabled]="!isValid()" (click)="onSave($event)">
+      <i class="bi bi-save"></i>
+      <span>Lưu lại</span>
+    </button>
+    <a class="btn btn-outline-secondary ms-3" [routerLink]="['/', 'workflow']">Close</a>
+  </div>
+</div>
+<hr />
+<div class="offcanvas-body overflow-hidden p-4 pt-0">
+  <div class="row py-1">
+    <div class="col-9">
+      <onw-drawflow [data]="flowStages()" (nodeChange)="onNodeChanged($event)"></onw-drawflow>
+    </div>
+    <div class="col-3">
+      <div [formGroup]="formGroup" class="row" [class.validated]="isDirty()">
+        <div class="col">
+          <div class="row">
+            <div class="col-12 overflow-x-auto py-1" [style.maxHeight]="'calc(100vh - 94px)'" formArrayName="stages">
+              @for(stage of stages.controls; track $index) {
+                @switch (stage.value?.type) {
+                  @case (stageType.Navigate) {
+                    <onw-stage-navigate [hidden]="!isActive(stage.value)" [formControlName]="$index"></onw-stage-navigate>
+                  }
+                  @case (stageType.Wait) {
+                    <onw-stage-wait [hidden]="!isActive(stage.value)" [formControlName]="$index"></onw-stage-wait>
+                  }
+                  @case (stageType.Touch) {
+                    <onw-stage-touch [hidden]="!isActive(stage.value)" [formControlName]="$index"></onw-stage-touch>
+                  }
+                  @case (stageType.Enter) {
+                    <onw-stage-enter [hidden]="!isActive(stage.value)" [formControlName]="$index"></onw-stage-enter>
+                  }
+                  @case (stageType.Command) {
+                    <onw-stage-command [hidden]="!isActive(stage.value)" [formControlName]="$index"></onw-stage-command>
+                  }
+                  @case (stageType.Scroll) {
+                    <onw-stage-scroll [hidden]="!isActive(stage.value)" [formControlName]="$index"></onw-stage-scroll>
+                  }
+                  @case (stageType.Router) {
+                    <onw-stage-router [hidden]="!isActive(stage.value)" [formControlName]="$index"></onw-stage-router>
+                  }
+                  @case (stageType.Switcher) {
+                    <onw-stage-switcher [hidden]="!isActive(stage.value)" [formControlName]="$index"></onw-stage-switcher>
+                  }
+                  @case (stageType.Store) {
+                    <onw-stage-storage [hidden]="!isActive(stage.value)" [formControlName]="$index"></onw-stage-storage>
+                  }
+                  @case (stageType.Script) {
+                    <onw-stage-script [hidden]="!isActive(stage.value)" [formControlName]="$index"></onw-stage-script>
+                  }
+                  @case (stageType.Broadcast) {
+                    <onw-stage-broadcast [hidden]="!isActive(stage.value)" [formControlName]="$index"></onw-stage-broadcast>
+                  }
+                  @default {}
+                }
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

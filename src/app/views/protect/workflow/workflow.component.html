@@ -1,0 +1,78 @@
+<nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a [routerLink]="['/']">Trang chủ</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Tự động hóa</li>
+  </ol>
+</nav>
+
+<div class="mt-3">
+  <div class="row">
+    <div class="section-filter mt-3">
+      <div class="row" [formGroup]="formGroup">
+        <div class="col-auto">
+          <label for="inputSearch" class="visually-hidden">Tìm kiếm</label>
+          <input id="inputSearch" type="text" class="form-control" formControlName="term" placeholder="Tìm kiếm" />
+        </div>
+        <div class="col-auto d-flex flex-fill justify-content-end">
+          <a class="btn btn-primary" [routerLink]="['/', 'workflow', 'create']">
+            <i class="bi bi-plus"></i>
+            <span>Tạo mới</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="section-content mt-3">
+      <onw-table [isLoading]="isLoading()" [items]="data().items">
+        <ng-template let-item tableColumn="#">
+          <input class="form-check-input" type="checkbox" />
+        </ng-template>
+        <ng-template let-item tableColumn="">
+          <img [src]="item.imageSrc" width="40" class="icon-extension" />
+        </ng-template>
+        <ng-template let-item tableColumn="Name">
+          {{item.name}}
+        </ng-template>
+        <ng-template let-item tableColumn="Start Url">
+          {{item.startUrl}}
+        </ng-template>
+        <ng-template let-item tableColumn="Cập nhật">
+          {{item.lastModified | date: 'dd/MM/yyyy'}}
+        </ng-template>
+        <ng-template let-item tableColumn="">
+          <!-- Actions -->
+          <button class="btn btn-sm btn-link text-decoration-none text-secondary" (click)="editWorkflow($event, item.id)">
+            <i class="bi bi-pencil"></i>
+            <span class="ms-2">Edit</span>
+          </button>
+          <button class="btn btn-sm btn-link text-decoration-none text-secondary" (click)="viewWorkflow($event, item.id)">
+            <i class="bi bi-pencil"></i>
+            <span class="ms-2">Workflow</span>
+          </button>
+          <button class="btn btn-sm btn-link text-decoration-none text-danger" (click)="removeWorkflow($event, item.id)">
+            <i class="bi bi-trash"></i>
+            <span class="ms-2">Remove</span>
+          </button>
+        </ng-template>
+      </onw-table>
+      <onw-pagination [isLoading]="isLoading()" [totalRecords]="data().totalRecords" [itemsPerPage]="10"
+        [currentPage]="page" (pageChange)="onPageChanged($event)"></onw-pagination>
+    </div>
+  </div>
+</div>
+<!-- 'calc(100% - var(--sb-width, 200px))' -->
+<div class="detail offcanvas offcanvas-end show" [class.hiding]="!isOffCanvas" [style.--bs-offcanvas-width]="'calc(100% - var(--sb-width, 200px))'">
+  <ng-container *ngIf="isOffCanvas">
+    <router-outlet />
+  </ng-container>
+</div>
+
+<div class="modal" [class.hiding]="!isModal" [class.show]="isModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <ng-container *ngIf="isModal">
+        <router-outlet />
+      </ng-container>
+    </div>
+  </div>
+</div>
+<div class="offcanvas-backdrop fade" [class.show]="isOutlet"></div>

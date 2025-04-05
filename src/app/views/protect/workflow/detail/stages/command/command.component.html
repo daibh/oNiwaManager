@@ -1,0 +1,41 @@
+<div class="row" [formGroup]="formGroup">
+  <div class="col-12">
+    <div class="row">
+      <div class="col-12">
+        <div class="row">
+          <div class="col stage-type">
+            <i class="bi bi-arrow-right-circle align-content-around"></i>
+            <span>Command</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-3 align-content-center">Name</div>
+      <div class="col-9">
+        <input type="text" class="form-control" formControlName="name" placeholder="Name">
+      </div>
+    </div>
+
+    <div class="row mt-2">
+      <div class="col-3 align-content-center">Selector</div>
+      <div class="col-9">
+        <input class="form-control" formControlName="selector" [placeholder]="placeholder() || 'Selector'">
+      </div>
+    </div>
+
+    <div class="row mt-2">
+      <div class="col-3 align-content-center">Keys</div>
+      <div class="col-9">
+        <onw-ctrl-matrix [options]="matrixOptions" formControlName="keys"></onw-ctrl-matrix>
+      </div>
+    </div>
+
+    <div class="row mt-2">
+      <div class="col-3 align-content-center">Speed</div>
+      <div class="col-9">
+        <input class="form-control" formControlName="speed" [placeholder]="placeholder() || 'Speed'">
+      </div>
+    </div>
+  </div>
+</div>

@@ -8,25 +8,31 @@
         <li class="nav-item">
           <a class="nav-link" [routerLink]="['/']" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
             <i class="bi bi-speedometer2"></i>
-            <span>Thống kê</span>
+            <span>Dashboard</span>
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" [routerLink]="['/', 'credential']" routerLinkActive="active">
-            <i class="bi bi-person-walking"></i>
-            <span>Chứng thực</span>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" [routerLink]="['/', 'auto-tour']" routerLinkActive="active">
+          <a class="nav-link" [routerLink]="['/', 'workflow']" routerLinkActive="active">
             <i class="bi bi-activity"></i>
-            <span>Tự động hóa</span>
+            <span>Workflow</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/', 'task-scheduler']" routerLinkActive="active">
+            <i class="bi bi-clock-history"></i>
+            <span>Task Scheduler</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/', 'jobs']" routerLinkActive="active">
+            <i class="bi bi-rocket"></i>
+            <span>Jobs</span>
           </a>
         </li>
         <li class="nav-item">
           <a class="nav-link" [routerLink]="['/', 'management']" routerLinkActive="active">
             <i class="bi bi-sliders"></i>
-            <span>Quản trị</span>
+            <span>Management</span>
           </a>
         </li>
       </ul>

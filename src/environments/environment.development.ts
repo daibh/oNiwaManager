@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  endpoint: 'https://localhost:7066'
+  endpoint: 'http://localhost:5080'
 };

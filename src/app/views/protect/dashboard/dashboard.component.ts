@@ -1,28 +1,23 @@
-import { Component, inject } from "@angular/core";
+import { Component, inject, ViewEncapsulation } from "@angular/core";
 import { RouterLinkWithHref } from "@angular/router";
 import { SignalrService } from "@core/services";
-import { UserService } from "src/app/views/protect/management/user/user.service";
+import { DrawFlowComponent, IDrawflow } from "@share/components/drawflow";
 
 @Component({
   selector: 'onw-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
   imports: [
-    RouterLinkWithHref
-  ]
+    RouterLinkWithHref,
+    DrawFlowComponent
+  ],
+  encapsulation: ViewEncapsulation.None
 })
 export class DashboardComponent {
   private readonly _signalService = inject(SignalrService);
-  private readonly _userService = inject(UserService);
 
-  onCreateUser($event: MouseEvent): void {
-    $event.preventDefault();
-    $event.stopPropagation();
-    this._userService.createUser({
-      name: `User ${new Date().getUTCMilliseconds()}`,
-      username: `User ${new Date().getUTCMilliseconds()}`,
-      password: `User ${new Date().getUTCMilliseconds()}`
-    });
+  drag($event: unknown): void {
+
   }
 
   onPostToGroup($event: MouseEvent): void {
@@ -31,9 +26,209 @@ export class DashboardComponent {
     this._signalService.dispatch('postToGroup', "Hello from Angular");
   }
 
-  onAutomation($event: MouseEvent): void {
-    $event.preventDefault();
-    $event.stopPropagation();
-    this._signalService.dispatch('automation');
-  }
+
+  data: IDrawflow = {
+    "1": {
+      "id": 1,
+      "name": "welcome",
+      "data": {},
+      "class": "welcome",
+      "html": "\n    <div>\n      <div class=\"title-box\">👏 Welcome!!</div>\n      <div class=\"box\">\n<p><b><u>Shortkeys:</u></b></p>\n        <p>🎹 <b>Delete</b> for remove selected<br>\n        💠 Mouse Left Click == Move<br>\n        ❌ Mouse Right == Delete Option<br>\n        🔍 Ctrl + Wheel == Zoom<br>\n        📱 Mobile support<br>\n        ...</p>\n      </div>\n    </div>\n    ",
+      "typenode": false,
+      "inputs": {},
+      "outputs": {},
+      "pos_x": 50,
+      "pos_y": 50
+    },
+    "2": {
+      "id": 2,
+      "name": "slack",
+      "data": {},
+      "class": "slack",
+      "html": "\n          <div>\n            <div class=\"title-box\"><i class=\"bi bi-slack\"></i> Slack chat message</div>\n          </div>\n          ",
+      "typenode": false,
+      "inputs": {
+        "input_1": {
+          "connections": [
+            {
+              "node": "7",
+              "input": "output_1",
+              "output": ""
+            }
+          ]
+        }
+      },
+      "outputs": {},
+      "pos_x": 1028,
+      "pos_y": 87
+    },
+    "3": {
+      "id": 3,
+      "name": "telegram",
+      "data": {
+        "channel": "channel_2"
+      },
+      "class": "telegram",
+      "html": "\n          <div>\n            <div class=\"title-box\"><i class=\"bi bi-telegram\"></i> Telegram bot</div>\n            <div class=\"box\">\n              <p>Send to telegram</p>\n              <p>select channel</p>\n              <select df-channel>\n                <option value=\"channel_1\">Channel 1</option>\n                <option value=\"channel_2\">Channel 2</option>\n                <option value=\"channel_3\">Channel 3</option>\n                <option value=\"channel_4\">Channel 4</option>\n              </select>\n            </div>\n          </div>\n          ",
+      "typenode": false,
+      "inputs": {
+        "input_1": {
+          "connections": [
+            {
+              "node": "7",
+              "input": "output_1",
+              "output": ""
+            }
+          ]
+        }
+      },
+      "outputs": {},
+      "pos_x": 1032,
+      "pos_y": 184
+    },
+    "4": {
+      "id": 4,
+      "name": "email",
+      "data": {},
+      "class": "email",
+      "html": "\n            <div>\n              <div class=\"title-box\"><i class=\"bi bi-at\"></i> Send Email </div>\n            </div>\n            ",
+      "typenode": false,
+      "inputs": {
+        "input_1": {
+          "connections": [
+            {
+              "node": "5",
+              "input": "output_1",
+              "output": ""
+            }
+          ]
+        }
+      },
+      "outputs": {},
+      "pos_x": 1033,
+      "pos_y": 439
+    },
+    "5": {
+      "id": 5,
+      "name": "template",
+      "data": {
+        "template": "Write your template"
+      },
+      "class": "template",
+      "html": "\n            <div>\n              <div class=\"title-box\"><i class=\"bi bi-code\"></i> Template</div>\n              <div class=\"box\">\n                Ger Vars\n                <textarea df-template></textarea>\n                Output template with vars\n              </div>\n            </div>\n            ",
+      "typenode": false,
+      "inputs": {
+        "input_1": {
+          "connections": [
+            {
+              "node": "6",
+              "input": "output_1",
+              "output": ""
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "output_1": {
+          "connections": [
+            {
+              "node": "4",
+              "output": "input_1",
+              "input": ""
+            },
+            {
+              "node": "11",
+              "output": "input_1",
+              "input": ""
+            }
+          ]
+        }
+      },
+      "pos_x": 607,
+      "pos_y": 304
+    },
+    "6": {
+      "id": 6,
+      "name": "github",
+      "data": {
+        "name": "https://github.com/jerosoler/Drawflow"
+      },
+      "class": "github",
+      "html": "\n          <div>\n            <div class=\"title-box\"><i class=\"bi bi-github \"></i> Github Stars</div>\n            <div class=\"box\">\n              <p>Enter repository url</p>\n            <input type=\"text\" df-name>\n            </div>\n          </div>\n          ",
+      "typenode": false,
+      "inputs": {},
+      "outputs": {
+        "output_1": {
+          "connections": [
+            {
+              "node": "5",
+              "output": "input_1",
+              "input": ""
+            }
+          ]
+        }
+      },
+      "pos_x": 341,
+      "pos_y": 191
+    },
+    "7": {
+      "id": 7,
+      "name": "facebook",
+      "data": {},
+      "class": "facebook",
+      "html": "\n        <div>\n          <div class=\"title-box\"><i class=\"bi bi-facebook\"></i> Facebook Message</div>\n        </div>\n        ",
+      "typenode": false,
+      "inputs": {},
+      "outputs": {
+        "output_1": {
+          "connections": [
+            {
+              "node": "2",
+              "output": "input_1",
+              "input": ""
+            },
+            {
+              "node": "3",
+              "output": "input_1",
+              "input": ""
+            },
+            {
+              "node": "1",
+              "output": "input_1",
+              "input": ""
+            }
+          ]
+        }
+      },
+      "pos_x": 347,
+      "pos_y": 87
+    },
+    "11": {
+      "id": 11,
+      "name": "log",
+      "data": {},
+      "class": "log",
+      "html": "\n            <div>\n              <div class=\"title-box\"><i class=\"bi bi-file-code\"></i> Save log file </div>\n            </div>\n            ",
+      "typenode": false,
+      "inputs": {
+        "input_1": {
+          "connections": [
+            {
+              "node": "5",
+              "input": "output_1",
+              "output": ""
+            },
+            {
+              "node": "7",
+              "input": "output_1",
+              "output": ""
+            }
+          ]
+        }
+      },
+      "outputs": {},
+      "pos_x": 1031,
+      "pos_y": 363
+    }
+  };
 }

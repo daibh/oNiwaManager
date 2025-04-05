@@ -1,0 +1,9 @@
+.modal {
+  display: block;
+  transform: none;
+  transition: transform 0.3s ease-in-out;
+
+  &.hiding {
+    transform: translateY(-100%);
+  }
+}
