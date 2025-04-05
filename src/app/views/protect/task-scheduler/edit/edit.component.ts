@@ -5,7 +5,6 @@ import { TaskSchedulerService } from "../task-scheduler.service";
 import { isDefined } from "@share/operators";
 import { SegmentControl, IOption } from "@share/components";
 import { ListControl } from "@share/components/form-controls";
-import { ToggleControl } from "@share/components";
 import { toObservable } from "@angular/core/rxjs-interop";
 import { TaskSchedulerEvent } from "../task-scheduler.model";
 import { filter, Subject, takeUntil, tap } from "rxjs";
@@ -18,8 +17,7 @@ import { filter, Subject, takeUntil, tap } from "rxjs";
     RouterLink,
     ReactiveFormsModule,
     SegmentControl,
-    ListControl,
-    ToggleControl
+    ListControl
   ],
   providers: []
 })
@@ -52,9 +50,7 @@ export class EditComponent implements OnInit {
       name: ['', Validators.required],
       profileIdList: [[], Validators.required],
       workflowIdList: [[]],
-      onCompleted: ['Close', Validators.required],
-      activeCookies: [false],
-      isMobile: [false]
+      onCompleted: ['Close', Validators.required]
     });
 
     this._service.loadProfileDetails();

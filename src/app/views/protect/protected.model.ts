@@ -112,7 +112,6 @@ export interface IBaseEntity {
 export interface IProfile extends IBaseEntity {
   name: string;
   browserId: string;
-  userDataPath: string;
   extensions: string[];
   proxyId: string;
   lastUsed: Date;

@@ -5,13 +5,24 @@ export const route: Route = {
   loadComponent: () => import('./management.component').then(_ => _.ManagementComponent),
   children: [
     {
-      path: 'edit-browser-profile',
+      path: 'edit-profile',
       pathMatch: 'full',
       loadComponent: () => import('./browser/edit-browser-profile/edit-browser-profile.component').then(_ => _.EditBrowserProfileComponent),
       data: {
         header: {
           icon: 'bi-plus',
-          title: 'Edit Browser Profile'
+          title: 'Create Profile'
+        }
+      }
+    },
+    {
+      path: 'edit-profile/:id',
+      pathMatch: 'full',
+      loadComponent: () => import('./browser/edit-browser-profile/edit-browser-profile.component').then(_ => _.EditBrowserProfileComponent),
+      data: {
+        header: {
+          icon: 'bi-pencil',
+          title: 'Edit Profile'
         }
       }
     },

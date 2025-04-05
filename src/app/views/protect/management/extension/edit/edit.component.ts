@@ -1,6 +1,6 @@
 import { Component, inject, signal } from "@angular/core";
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { ExtensionService } from "../extension.service";
 
 @Component({
@@ -16,6 +16,7 @@ import { ExtensionService } from "../extension.service";
 export class EditComponent {
   private readonly _service = inject(ExtensionService);
   private readonly _fb = inject(FormBuilder);
+  private readonly _router = inject(Router);
 
   readonly formGroup!: FormGroup;
   isDirty = signal(false);
@@ -40,6 +41,6 @@ export class EditComponent {
 
     console.log(data);
     this._service.createExtension(data);
+    this._router.navigate(['/', 'management'], { queryParams: { section: 2 } });
   }
-
 }

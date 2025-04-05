@@ -1,11 +1,17 @@
+import { ExtensionSignalEvent } from "../extension/extension.model";
+
 export enum BrowserSignalEvent {
   loadPartialProfilesEvent = 'LoadPartialProfilesEvent',
-  loadProfilesEvent = 'loadProfilesEvent',
+  loadProfilesEvent = 'LoadProfilesEvent',
+  loadProfileEvent = 'LoadProfileEvent',
+  loadedProfileEvent = 'LoadedProfileEvent',
   loadedPartialProfilesEvent = 'LoadedPartialProfilesEvent',
-  createProfileEvent = 'CreateProfileEvent',
+  createOrUpdateProfileEvent = 'CreateOrUpdateProfileEvent',
 };
 
 export interface IBrowserLoadState {
   [BrowserSignalEvent.loadPartialProfilesEvent]?: boolean;
-  [BrowserSignalEvent.createProfileEvent]?: boolean;
+  [BrowserSignalEvent.loadProfileEvent]?: boolean;
+  [BrowserSignalEvent.createOrUpdateProfileEvent]?: boolean;
+  [ExtensionSignalEvent.loadExtensionsEvent]?: boolean;
 }

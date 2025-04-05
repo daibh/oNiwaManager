@@ -6,7 +6,7 @@
 </nav>
 
 <div class="feature-list mt-3">
-  <onw-tabset [(tabActiveIndex)]="activeSection">
+  <onw-tabset [tabActiveIndex]="tabActiveIndex()" (tabActiveIndexChange)="onTabActiveIndexChange($event)">
     <onw-tab-panel title="Account" [tabIndex]="0">
       <ng-template tabContent>
         <onw-user></onw-user>
@@ -25,7 +25,7 @@
   </onw-tabset>
 </div>
 
-<div class="detail offcanvas offcanvas-end show section-{{activeSection}}" [class.hiding]="!isShowOutlet">
+<div class="detail offcanvas offcanvas-end show section-{{tabActiveIndex()}}" [class.hiding]="!isShowOutlet" [style.--bs-offcanvas-width]="'500px'">
   <router-outlet />
 </div>
 <div class="offcanvas-backdrop fade" [class.show]="isShowOutlet"></div>

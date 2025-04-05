@@ -1,6 +1,6 @@
 <div class="offcanvas-header px-4 pb-0">
   <h5 class="offcanvas-title">Edit Browser Profile</h5>
-  <a class="btn-close" [routerLink]="['/', 'management']"></a>
+  <a class="btn-close" [routerLink]="['/', 'management']" [queryParams]="{ section: 1 }"></a>
 </div>
 <hr />
 <div class="offcanvas-body overflow-hidden p-4 pt-0">
@@ -14,18 +14,22 @@
               <input type="text" class="form-control" formControlName="name" placeholder="Name">
             </div>
           </div>
-          <hr />
-          <div class="row">
-            <div class="col-3 align-content-center">User Data Path</div>
-            <div class="col-9">
-              <input type="text" class="form-control" formControlName="userDataPath" placeholder="User Data Path">
+          <div class="row mt-3">
+            <div class="col-3 align-content-center">Mobile View</div>
+            <div class="col-9 d-flex gap-3">
+              <onw-ctrl-toggle formControlName="isMobile"></onw-ctrl-toggle>
             </div>
           </div>
-          <hr />
-          <div class="row">
+          <div class="row mt-3">
             <div class="col-3 align-content-center">Proxy setting</div>
             <div class="col-9">
               <input type="text" class="form-control" formControlName="proxyId" placeholder="Proxy setting">
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-2 align-content-start">Extensions</div>
+            <div class="col-10">
+              <onw-ctrl-list [options]="extensionOptions()" formControlName="extensionIdList"></onw-ctrl-list>
             </div>
           </div>
           <hr />

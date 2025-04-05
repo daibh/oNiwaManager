@@ -1,10 +1,10 @@
-import { Component, computed, inject, OnInit, signal, Signal } from "@angular/core";
-import { ActivatedRoute, RouterLink } from "@angular/router";
+import { Component, computed, inject, OnInit, Signal } from "@angular/core";
+import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { isDefined } from "src/app/shared/operators/common.operator";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { tap } from "rxjs";
-import { DatePipe, NgIf } from "@angular/common";
+import { DatePipe } from "@angular/common";
 import { TableColumnDirective, TableComponent } from "src/app/shared/components/table";
 import { BrowserService } from "./browser.service";
 import { IPaginator } from "@share/models";
@@ -29,6 +29,7 @@ import { IProfile } from "../../protected.model";
 export class BrowserComponent implements OnInit {
   private readonly _activatedRoute = inject(ActivatedRoute);
   private readonly _service = inject(BrowserService);
+  private readonly _router = inject(Router);
 
   readonly formGroup: FormGroup = new FormGroup({
     term: new FormControl(),
@@ -64,7 +65,14 @@ export class BrowserComponent implements OnInit {
   }
 
   private _loadData(): void {
-    this._service.loadBrowserProfiles({ page: this.page, pageSize: this.size });
+    this._service.loadBrowserProfiles({ orderBy: 'Name', direction: 'asc', page: this.page, pageSize: this.size });
+  }
+
+  editProfile($event: MouseEvent, id: string): void {
+    $event.preventDefault();
+    $event.stopPropagation();
+    
+    this._router.navigate(['/', 'management', 'edit-profile', id]);
   }
 
   onPageChanged($event: number): void {

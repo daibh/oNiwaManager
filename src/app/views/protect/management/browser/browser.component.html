@@ -4,7 +4,7 @@
       <div class="section-filter mt-3">
         <div class="row" [formGroup]="formGroup">
           <div class="col-auto d-flex flex-fill justify-content-end">
-            <a class="btn btn-primary" [routerLink]="['/', 'management', 'edit-browser-profile',]">
+            <a class="btn btn-primary" [routerLink]="['/', 'management', 'edit-profile',]">
               <i class="bi bi-plus"></i>
               <span>Create profile</span>
             </a>
@@ -19,8 +19,8 @@
           <ng-template let-item tableColumn="Name">
             {{item.name}}
           </ng-template>
-          <ng-template let-item tableColumn="Data Path">
-            {{item.userDataPath}}
+          <ng-template let-item tableColumn="Is Mobile">
+            {{item.isMobile ? 'Yes' : 'No'}}
           </ng-template>
           <ng-template let-item tableColumn="Proxy">
             {{item.proxyId || 'None'}}
@@ -30,6 +30,12 @@
           </ng-template>
           <ng-template let-item tableColumn="Last Modified">
             {{item.lastModified | date: 'dd/MM/yyyy'}}
+          </ng-template>
+          <ng-template let-item tableColumn="Action">
+            <button class="btn btn-sm btn-link text-decoration-none text-secondary" (click)="editProfile($event, item.id)">
+              <i class="bi bi-pencil"></i>
+              <span class="ms-2">Edit</span>
+             </button>
           </ng-template>
         </onw-table>
         <onw-pagination [isLoading]="isLoadingProfile()" [totalRecords]="profileData().totalRecords" [itemsPerPage]="10" [currentPage]="page" (pageChange)="onPageChanged($event)"></onw-pagination>

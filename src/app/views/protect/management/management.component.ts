@@ -1,5 +1,5 @@
-import { Component, inject } from "@angular/core";
-import { ActivatedRoute, RouterLinkWithHref, RouterOutlet } from "@angular/router";
+import { Component, inject, signal } from "@angular/core";
+import { ActivatedRoute, Router, RouterLinkWithHref, RouterOutlet } from "@angular/router";
 import { ReactiveFormsModule } from "@angular/forms";
 import { isDefined } from "src/app/shared/operators/common.operator";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
@@ -30,21 +30,26 @@ import { ExtensionService } from "./extension/extension.service";
 })
 export class ManagementComponent {
   private readonly _activatedRoute = inject(ActivatedRoute);
+  private readonly _router = inject(Router);
+
+  readonly tabActiveIndex = signal(0);
 
   get isShowOutlet(): boolean {
     return isDefined(this._activatedRoute.firstChild);
   }
-
-  activeSection = 0;
 
   constructor() {
     this._activatedRoute.queryParams.pipe(
       takeUntilDestroyed(),
       tap(_param => {
         const activeSection = Number(_param['section']);
-        this.activeSection = isNaN(activeSection) ? this.activeSection : activeSection;
+        this.tabActiveIndex.update(tabActiveIndex => isNaN(activeSection) ? tabActiveIndex : activeSection);
       })
     ).subscribe();
+  }
+
+  onTabActiveIndexChange(idx: number): void {
+    this._router.navigate(['/', 'management'], { queryParams: { section: idx } });
   }
 
 }
