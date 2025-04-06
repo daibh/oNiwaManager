@@ -3,8 +3,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from "@angula
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { TaskSchedulerService } from "../task-scheduler.service";
 import { isDefined } from "@share/operators";
-import { SegmentControl, IOption } from "@share/components";
-import { ListControl } from "@share/components/form-controls";
+import { ListControl, ToggleControl } from "@share/components/form-controls";
 import { toObservable } from "@angular/core/rxjs-interop";
 import { TaskSchedulerEvent } from "../task-scheduler.model";
 import { filter, Subject, takeUntil, tap } from "rxjs";
@@ -16,7 +15,7 @@ import { filter, Subject, takeUntil, tap } from "rxjs";
   imports: [
     RouterLink,
     ReactiveFormsModule,
-    SegmentControl,
+    ToggleControl,
     ListControl
   ],
   providers: []
@@ -29,11 +28,6 @@ export class EditComponent implements OnInit {
   private readonly _destroy$ = new Subject();
 
   readonly formGroup!: FormGroup;
-  readonly whenCompletedOptions: IOption<string>[] = [
-    { label: 'Close', value: 'Close' },
-    { label: 'Replay', value: 'Replay' },
-    { label: 'Keep open', value: 'KeepOpen' }
-  ];
   readonly isDirty = signal(false);
   readonly isLoaded = computed(() => this._service.isLoading()[TaskSchedulerEvent.loadScheduleEvent] ?? false);
   readonly loadSubject$ = toObservable(this.isLoaded);
@@ -50,7 +44,7 @@ export class EditComponent implements OnInit {
       name: ['', Validators.required],
       profileIdList: [[], Validators.required],
       workflowIdList: [[]],
-      onCompleted: ['Close', Validators.required]
+      replay: [false, Validators.required]
     });
 
     this._service.loadProfileDetails();

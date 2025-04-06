@@ -4,7 +4,7 @@ import { AbstractFormControl } from "@share/components";
 @Component({
   selector: 'onw-ctrl-toggle',
   template: `
-    <div class="toggle-control-wrapper" [attr.data-state]="state">
+    <div class="toggle-control-wrapper" [attr.data-state]="state" [class.disabled]="isDisabled">
       <span class="toggle-control-label">{{ label }}</span>
       <button type="button" role="switch" class="toggle-control-button" (click)="toggle($event)">
         <span class="toggle-control-button-roller"></span>
@@ -111,6 +111,25 @@ import { AbstractFormControl } from "@share/components";
           }
         }
       }
+
+      &.disabled {
+        .toggle-control-button {
+          cursor: not-allowed;
+
+          .toggle-control-button-roller {
+            background-color: rgba(var(--toggle-button-roller-bg-unchecked), .75);
+          }
+        }
+
+        &[data-state="checked"] {
+          .toggle-control-button {
+
+            .toggle-control-button-roller {
+              background-color: rgba(var(--toggle-button-roller-bg-checked), .75);
+            }
+          }
+        }
+      }
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -135,6 +154,9 @@ export class ToggleControl extends AbstractFormControl<boolean> {
   toggle($event: MouseEvent): void {
     $event.preventDefault();
     $event.stopPropagation();
+
+    if(this.isDisabled)
+      return;
 
     this.value = !this.value;
     this.onChange(this.value);

@@ -1,9 +1,9 @@
 import { DatePipe, NgIf } from "@angular/common";
 import { Component, computed, inject, Signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
-import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { ActivatedRoute, Router, RouterLinkWithHref, RouterOutlet } from "@angular/router";
-import { PaginationComponent, TableColumnDirective, TableComponent } from "@share/components";
+import { PaginationComponent, TableColumnDirective, TableComponent, ToggleControl } from "@share/components";
 import { IPaginator } from "@share/models";
 import { isDefined } from "@share/operators/common.operator";
 import { tap } from "rxjs";
@@ -19,6 +19,8 @@ import { TaskScheduler } from "../protected.model";
     NgIf,
     RouterLinkWithHref,
     ReactiveFormsModule,
+    FormsModule,
+    ToggleControl,
     TableComponent,
     TableColumnDirective,
     PaginationComponent,

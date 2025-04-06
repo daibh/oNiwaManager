@@ -230,7 +230,7 @@ export interface IWorkflow extends IBaseEntity {
 export interface TaskScheduler extends IBaseEntity {
   profileId: string;
   workflowIdList: string[];
-  onCompleted: 'Close' | 'Replay' | 'KeepOpen';
+  replay: boolean;
   activeCookies: boolean;
   isMobile: boolean;
   profileList: IProfile[];

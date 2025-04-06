@@ -32,8 +32,8 @@
         <ng-template let-item tableColumn="Name">
           {{item.name}}
         </ng-template>
-        <ng-template let-item tableColumn="When Done">
-          {{item.onCompleted}}
+        <ng-template let-item tableColumn="Replay">
+          <onw-ctrl-toggle [ngModel]="item.replay" [ngModelOptions]="{ standalone: true }" [disabled]="true"></onw-ctrl-toggle>
         </ng-template>
         <ng-template let-item tableColumn="Cập nhật">
           {{item.lastModified | date: 'dd/MM/yyyy'}}
