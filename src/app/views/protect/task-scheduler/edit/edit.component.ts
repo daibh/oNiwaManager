@@ -83,7 +83,7 @@ export class EditComponent implements OnInit {
 
     console.log(data);
     this._service.createOrUpdate({ ...data, workflowIdList: data.workflowIdList ?? [] });
-    this._router.navigate(['', 'task-scheduler']);
+    this._router.navigate(['', 'task-schedulers']);
   }
 
 }

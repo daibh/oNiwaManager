@@ -12,7 +12,11 @@ em+em {
 }
 
 .completed {
-  color: green;
+  color: black;
+}
+
+.failed {
+  color: red;
 }
 
 .refresh {
@@ -21,7 +25,7 @@ em+em {
 
 .inprogress {
   min-width: 120px;
-  color: red;
+  color: blue;
   display: inline-block;
   white-space: nowrap;
   overflow: hidden;

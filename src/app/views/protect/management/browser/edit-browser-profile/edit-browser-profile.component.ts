@@ -2,7 +2,7 @@ import { Component, computed, inject, signal, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { BrowserService } from "../browser.service";
-import { ToggleControl, ListControl } from "@share/components";
+import { ToggleControl, ListControl, FreeListControl } from "@share/components";
 import { toObservable } from "@angular/core/rxjs-interop";
 import { isDefined } from "@share/operators";
 import { BrowserSignalEvent } from "../browser.model";
@@ -16,7 +16,8 @@ import { filter } from "rxjs";
     RouterLink,
     ReactiveFormsModule,
     ToggleControl,
-    ListControl
+    ListControl,
+    FreeListControl
   ],
   providers: []
 })
@@ -41,7 +42,8 @@ export class EditBrowserProfileComponent implements OnInit {
       name: ['', Validators.required],
       isMobile: [false],
       proxyId: [],
-      extensionIdList: []
+      extensionIdList: [],
+      arguments: []
     });
 
     this._service.loadExtensions();

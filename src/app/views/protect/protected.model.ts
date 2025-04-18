@@ -94,9 +94,11 @@ export enum CommandKey {
   F5 = 57397,
 }
 
+export type TerminalRequest = 'Open' | 'Close' | 'Stop' | 'Restart';
+
 export enum ProtectedEvent {
-  loadClientsEvent = 'LoadClientsEvent',
-  loadedClientsEvent = 'LoadedClientsEvent'
+  loadClientsEvent = 'LoadOnlineClientsEvent',
+  loadedClientsEvent = 'LoadedOnlineClientsEvent'
 };
 
 export interface IProtectedEventLoadState {
@@ -119,6 +121,14 @@ export interface IProfile extends IBaseEntity {
 
 export interface IProfileDetail extends IProfile {
   proxy: unknown;
+  state: string;
+}
+
+export interface IProfileStack extends IProfileDetail {
+  isOpening: boolean;
+  isRunning: boolean;
+  jobName: string;
+  executedCount: string;
 }
 
 export interface IExtension extends IBaseEntity {
@@ -126,18 +136,17 @@ export interface IExtension extends IBaseEntity {
   identity: string;
 }
 
-export interface IClientInfo extends IBaseEntity {
-  address: string;
-  createdAt: Date;
-  isRunning: boolean;
-  jobId: string;
-  lastConnected: Date;
-  lastModified: Date;
+export interface IClient extends IBaseEntity {
   name: string;
+  macAddress: string;
+  userId: string;
+  activationToken: string;
+  createdAt: Date;
+  lastModified: Date;
 }
 
-export interface IClient {
-  [key: string]: IClientInfo;
+export interface IClientConnection {
+  [key: string]: IClient;
 }
 
 export interface IConnection {

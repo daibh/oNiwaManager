@@ -57,7 +57,7 @@ export class ExecuteComponent implements OnInit {
 
     this._service.executeSchedule(id, clientIdList);
 
-    this._router.navigate(['', 'task-scheduler']);
+    this._router.navigate(['', 'task-schedulers']);
   }
 
 }

@@ -46,7 +46,7 @@ export class WorkflowComponent {
   }
 
   get isModal(): boolean {
-    return this.isOutlet && !this._router.url.startsWith('/workflow/detail');
+    return this.isOutlet && !this._router.url.startsWith('/workflows/detail');
   }
 
   isLoading: Signal<boolean> = computed(() => this._service.isLoading()[WorkflowSignalEvent.loadWorkflowsEvent] ?? false);
@@ -86,14 +86,14 @@ export class WorkflowComponent {
     $event.preventDefault();
     $event.stopPropagation();
 
-    this._router.navigate(['/', 'workflow', 'edit', workflowId]);
+    this._router.navigate(['/', 'workflows', 'edit', workflowId]);
   }
 
   viewWorkflow($event: MouseEvent, workflowId: string): void {
     $event.preventDefault();
     $event.stopPropagation();
 
-    this._router.navigate(['/', 'workflow', 'detail', workflowId]);
+    this._router.navigate(['/', 'workflows', 'detail', workflowId]);
   }
 
   removeWorkflow($event: MouseEvent, workflowId: string): void {

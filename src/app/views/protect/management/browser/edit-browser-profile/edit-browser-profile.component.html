@@ -27,9 +27,15 @@
             </div>
           </div>
           <div class="row mt-3">
-            <div class="col-2 align-content-start">Extensions</div>
-            <div class="col-10">
+            <div class="col-3 align-content-start">Extensions</div>
+            <div class="col-9">
               <onw-ctrl-list [options]="extensionOptions()" formControlName="extensionIdList"></onw-ctrl-list>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-3 align-content-start">Arguments</div>
+            <div class="col-9">
+              <onw-ctrl-free-list formControlName="arguments" placeholder="Add argument"></onw-ctrl-free-list>
             </div>
           </div>
           <hr />

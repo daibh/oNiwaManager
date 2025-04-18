@@ -71,7 +71,7 @@ export class EditComponent implements OnInit {
     const { id, name, startUrl } = this.formGroup.getRawValue();
 
     this._service.createOrUpdate({ id, name, startUrl });
-    this._router.navigate(['', 'workflow']);
+    this._router.navigate(['', 'workflows']);
   }
 
 }

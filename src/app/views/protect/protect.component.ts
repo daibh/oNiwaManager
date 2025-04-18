@@ -7,6 +7,7 @@ import { route as workflowRoute } from './workflow/workflow.routing';
 import { route as taskSchedulerRoute } from './task-scheduler/task-scheduler.routing';
 import { route as managementRoute } from './management/management.routing';
 import { route as jobsRoute } from './jobs/jobs.routing';
+import { route as clientsRoute } from './clients/clients.routing';
 import { ProtectedService } from "./protected.service";
 
 export const routes: Routes = [
@@ -14,7 +15,8 @@ export const routes: Routes = [
   workflowRoute,
   taskSchedulerRoute,
   managementRoute,
-  jobsRoute
+  jobsRoute,
+  clientsRoute
 ];
 
 @Component({

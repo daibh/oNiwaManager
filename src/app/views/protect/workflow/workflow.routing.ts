@@ -1,7 +1,7 @@
 import { Route } from '@angular/router';
 
 export const route: Route = {
-  path: 'workflow',
+  path: 'workflows',
   loadComponent: () => import('./workflow.component').then(_ => _.WorkflowComponent),
   data: {
     header: {

@@ -1,7 +1,7 @@
 import { Route } from '@angular/router';
 
 export const route: Route = {
-  path: 'task-scheduler',
+  path: 'task-schedulers',
   loadComponent: () => import('./task-scheduler.component').then(_ => _.TaskSchedulerComponent),
   data: {
     header: {

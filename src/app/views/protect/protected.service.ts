@@ -1,13 +1,13 @@
 import { computed, inject, Injectable, OnDestroy, signal } from "@angular/core";
 import { SignalrService } from "@core/services";
-import { IClient, ProtectedEvent } from "./protected.model";
+import { IClientConnection, ProtectedEvent } from "./protected.model";
 
 @Injectable()
 export class ProtectedService implements OnDestroy {
   private readonly _signalService = inject(SignalrService);
-  private readonly _client = signal<IClient>({});
+  private readonly _client = signal<IClientConnection>({});
 
-  private readonly _loadedClientsEventFn = (client: IClient) => {
+  private readonly _loadedClientsEventFn = (client: IClientConnection) => {
     console.log('_loadedClientsFn', client);
     this._client.set(client);
   }

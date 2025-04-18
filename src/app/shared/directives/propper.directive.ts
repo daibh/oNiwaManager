@@ -1,9 +1,9 @@
-import { computed, Directive, ElementRef, inject, input, OnDestroy, OnInit, Renderer2 } from '@angular/core';
+import { computed, Directive, effect, ElementRef, inject, input, OnDestroy, OnInit, Renderer2, untracked } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { createPopper, Placement, Options, Instance, Modifier } from '@popperjs/core';
 import { isDefined } from '@share/operators';
-import { fromEvent, merge } from 'rxjs';
-import { filter, tap } from 'rxjs/operators';
+import { fromEvent, merge, Observable, Subject, Subscription } from 'rxjs';
+import { filter, takeUntil, tap } from 'rxjs/operators';
 
 @Directive({
   selector: '[nwPopper]',
@@ -11,6 +11,7 @@ import { filter, tap } from 'rxjs/operators';
   standalone: true,
 })
 export class PopperDirective implements OnInit, OnDestroy {
+  private readonly _destroy$ = new Subject();
   protected readonly el: ElementRef = inject(ElementRef);
   protected readonly renderer: Renderer2 = inject(Renderer2);
   protected readonly defaultConfig: Options = { placement: 'bottom-start', strategy: 'fixed', modifiers: [{ name: 'offset', options: { offset: [0, -2] } }] };
@@ -23,22 +24,29 @@ export class PopperDirective implements OnInit, OnDestroy {
   readonly modifiers = input<Partial<Modifier<any, any>>[]>([{ name: 'offset', options: { offset: [0, -2] } }]);
   readonly behavior = input<'trigger' | 'hover'>('trigger');
   readonly reference = computed<HTMLElement>(() => isDefined(this.nwPopper()) ? this.nwPopper() : this.el.nativeElement);
+  private _listener$!: Observable<Event>;
+  private _subscription: Subscription = Subscription.EMPTY;
 
   // The popper instance
   protected popper?: Instance;
 
   constructor() {
-    const reference: HTMLElement = this.reference();
-    const behavior = this.behavior();
-    const listener$ = behavior === 'trigger' ? fromEvent(reference, 'click') : merge(fromEvent(reference, 'mouseenter'), fromEvent(reference, 'mouseleave'));
+    effect(() => {
+      const reference: HTMLElement = this.reference();
+      const behavior = this.behavior();
+      untracked(() => {
+        this._subscription.unsubscribe();
+        this._listener$ = behavior === 'trigger' ? fromEvent(reference, 'click') : merge(fromEvent(reference, 'mouseenter'), fromEvent(reference, 'mouseleave'));
 
-    listener$
-      .pipe(
-        takeUntilDestroyed(),
-        filter(() => this.popper != null),
-        tap(() => this.toggleState())
-      )
-      .subscribe();
+        this._subscription = this._listener$
+          .pipe(
+            takeUntil(this._destroy$),
+            filter(() => this.popper != null),
+            tap(() => this.toggleState())
+          )
+          .subscribe();
+      });
+    })
   }
 
   ngOnInit(): void {

@@ -6,3 +6,4 @@ export * from './dropdown.control';
 export * from './list.control';
 export * from './matrix.control';
 export * from './toggle.control';
+export * from './free-list.control';

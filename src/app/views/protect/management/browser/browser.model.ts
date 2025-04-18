@@ -5,6 +5,7 @@ export enum BrowserSignalEvent {
   loadProfilesEvent = 'LoadProfilesEvent',
   loadProfileEvent = 'LoadProfileEvent',
   loadedProfileEvent = 'LoadedProfileEvent',
+  loadedProfilesEvent = 'LoadedProfilesEvent',
   loadedPartialProfilesEvent = 'LoadedPartialProfilesEvent',
   createOrUpdateProfileEvent = 'CreateOrUpdateProfileEvent',
 };

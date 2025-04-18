@@ -1,0 +1,48 @@
+<div class="offcanvas-header px-4 pb-0">
+  <h5 class="offcanvas-title">Client Terminal</h5>
+  <a class="btn-close" [routerLink]="['/', 'clients']"></a>
+</div>
+<hr />
+<div class="offcanvas-body overflow-hidden p-4 pt-0">
+  <div class="row py-1">
+    <div class="col-12">
+      <onw-table [isLoading]="isLoading()" [items]="profiles()">
+        <ng-template let-item tableColumn="Name">
+          {{item.name}}
+        </ng-template>
+        <ng-template let-item tableColumn="Is Mobile">
+          {{item.isMobile ? 'Yes' : 'No'}}
+        </ng-template>
+        <ng-template let-item tableColumn="Proxy">
+          {{item.proxyId || 'None'}}
+        </ng-template>
+        <ng-template let-item tableColumn="State">
+          <strong class="status" [class.is-running]="item.isRunning" [class.is-openning]="item.isOpening">
+            {{item.isRunning ? 'Running' : item.isOpening ? 'Opening' : '-'}}
+          </strong>
+        </ng-template>
+        <ng-template let-item tableColumn="Job">
+          {{item.jobName || '-'}}
+        </ng-template>
+        <ng-template let-item tableColumn="">
+          <button *ngIf="!item.isOpening" (click)="makeProfileRequest([item.id], 'Open')" class="btn btn-sm btn-link text-decoration-none text-violet">
+            <i class="bi bi-browser-chrome"></i>
+            <span class="ms-2">Open</span>
+          </button>
+          <button *ngIf="item.isOpening" (click)="makeProfileRequest([item.id], 'Close')" class="btn btn-sm btn-link text-decoration-none text-danger">
+            <i class="bi bi-x-octagon"></i>
+            <span class="ms-2">Close</span>
+          </button>
+          <button *ngIf="item.isRunning" (click)="makeProfileRequest([item.id], 'Stop')" class="btn btn-sm btn-link text-decoration-none text-danger ms-2">
+            <i class="bi bi-stop-circle"></i>
+            <span class="ms-2">Stop</span>
+          </button>
+          <button *ngIf="item.isOpening" (click)="makeProfileRequest([item.id], 'Restart')" class="btn btn-sm btn-link text-decoration-none text-danger-emphasis ms-2">
+            <i class="bi bi-stars"></i>
+            <span class="ms-2">Restart</span>
+          </button>
+        </ng-template>
+      </onw-table>
+    </div>
+  </div>
+</div>

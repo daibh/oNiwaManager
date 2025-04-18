@@ -48,7 +48,7 @@ export class TaskSchedulerComponent {
   }
 
   get isModal(): boolean {
-    return this.isOutlet && this._router.url.startsWith('/task-scheduler/execute');
+    return this.isOutlet && this._router.url.startsWith('/task-schedulers/execute');
   }
 
   isLoading: Signal<boolean> = computed(() => this._service.isLoading()[TaskSchedulerEvent.loadSchedulesEvent] ?? false);
@@ -83,14 +83,14 @@ export class TaskSchedulerComponent {
     $event.preventDefault();
     $event.stopPropagation();
 
-    this._router.navigate(['/', 'task-scheduler', 'execute', itemId]);
+    this._router.navigate(['/', 'task-schedulers', 'execute', itemId]);
   }
 
   editTaskScheduler($event: MouseEvent, itemId: string): void {
     $event.preventDefault();
     $event.stopPropagation();
 
-    this._router.navigate(['/', 'task-scheduler', 'edit', itemId]);
+    this._router.navigate(['/', 'task-schedulers', 'edit', itemId]);
   }
 
   removeSchedule($event: MouseEvent, itemId: string): void {
