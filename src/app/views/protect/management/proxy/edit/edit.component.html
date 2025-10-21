@@ -1,0 +1,53 @@
+<div class="offcanvas-header px-4 pb-0">
+  <h5 class="offcanvas-title">Edit Proxy</h5>
+  <a class="btn-close" [routerLink]="['/', 'management']" [queryParams]="{ section: 2 }"></a>
+</div>
+<hr />
+<div class="offcanvas-body overflow-hidden p-4 pt-0">
+  <div class="row py-1">
+    <div class="col-12">
+      <div [formGroup]="formGroup" class="row" [class.validated]="isDirty()">
+        <div class="col">
+          <div class="row">
+            <div class="col-3 align-content-center">Type</div>
+            <div class="col-9">
+              <onw-ctrl-segement [options]="options" formControlName="type"></onw-ctrl-segement>
+            </div>
+          </div>
+          <div class="row mt-2">
+            <div class="col-3 align-content-center">Host</div>
+            <div class="col-9">
+              <input type="text" class="form-control" formControlName="host" placeholder="Host">
+            </div>
+          </div>
+          <div class="row mt-2">
+            <div class="col-3 align-content-center">Port</div>
+            <div class="col-9 d-flex gap-3">
+              <input type="number" class="form-control" formControlName="port" placeholder="Port">
+            </div>
+          </div>
+          <div class="row mt-2">
+            <div class="col-3 align-content-center">Username</div>
+            <div class="col-9">
+              <input type="text" class="form-control" formControlName="userName" placeholder="Username">
+            </div>
+          </div>
+          <div class="row mt-2">
+            <div class="col-3 align-content-center">Password</div>
+            <div class="col-9">
+              <input type="password" class="form-control" formControlName="password" placeholder="Password">
+            </div>
+          </div>
+          <hr />
+          <div class="row">
+            <div class="col-auto">
+              <button class="btn btn-primary" (click)="onSave($event)">
+                <i class="bi bi-save"></i>
+                <span>Lưu lại</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

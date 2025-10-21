@@ -1,0 +1,43 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit()" class="p-3 border rounded bg-light">
+  <div class="mb-3">
+    <input formControlName="name" placeholder="Schedule Name" class="form-control" />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Workflows:</label>
+    <onw-ctrl-list [options]="workflowOptions()" formControlName="workflowIdList"></onw-ctrl-list>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-2 align-content-center">Enabled</div>
+    <div class="col-10">
+      <onw-ctrl-toggle formControlName="isEnabled"></onw-ctrl-toggle>
+    </div>
+  </div>
+
+  <label class="form-label">Type:</label>
+  <select formControlName="type" (change)="onTypeChanged()" class="form-select mb-3">
+    <option value="Daily">Daily</option>
+    <option value="Hourly">Hourly</option>
+    <option value="EveryXHours">EveryXHours</option>
+    <option value="CustomTimes">CustomTimes</option>
+  </select>
+
+  @switch(formGroup.get('type')?.value) {
+    @case('Daily') {
+      <input formControlName="timeOfDay" type="time" placeholder="HH:mm" class="form-control mb-3" />
+    }
+    @case('Hourly') {
+      <input formControlName="hours" placeholder="e.g. 0,6,12,18" class="form-control mb-3" />
+    }
+    @case('EveryXHours') {
+      <input type="number" formControlName="intervalInHours" placeholder="Interval in hours" class="form-control mb-2" min="1" />
+      <input type="datetime-local" formControlName="startFrom" class="form-control mb-3" />
+    }
+    @case('CustomTimes') {
+      <input formControlName="runTimes" placeholder="Comma separated datetimes" class="form-control mb-3" />
+    }
+  }
+
+  <button type="submit" class="btn btn-primary mt-3">Save Schedule</button>
+</form>

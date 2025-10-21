@@ -1,11 +1,12 @@
 import { Component } from "@angular/core";
 import { FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
-import { StageType, Wait, WaitType } from "src/app/views/protect/protected.model";
+import { SelectorType, StageType, Wait, WaitType } from "src/app/views/protect/protected.model";
 import { StateComponent } from "../stage.component";
 import { IOption, SegmentControl } from "@share/components";
 import { requiredOnValidator } from "../validators/wait.validator";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { tap } from "rxjs";
+import { SelectorControl } from "../selector/selector.control";
 
 @Component({
   selector: 'onw-stage-wait',
@@ -13,7 +14,8 @@ import { tap } from "rxjs";
   styleUrls: ['../stage.component.scss'],
   imports: [
     ReactiveFormsModule,
-    SegmentControl
+    SegmentControl,
+    SelectorControl
   ]
 })
 export class WaitComponent extends StateComponent<Wait> {
@@ -27,7 +29,7 @@ export class WaitComponent extends StateComponent<Wait> {
     type: [StageType.Wait, Validators.required],
     name: ['', Validators.required],
     waitType: [WaitType.SpecificTime, Validators.required],
-    selector: ['', requiredOnValidator('waitType', WaitType.LoadElement)],
+    selector: [undefined, requiredOnValidator('waitType', WaitType.LoadElement)],
     waitTime: ['', requiredOnValidator('waitType', WaitType.SpecificTime)]
   });
 

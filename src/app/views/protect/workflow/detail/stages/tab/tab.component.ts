@@ -1,22 +1,27 @@
-import { Component } from "@angular/core";
+import { Component, Input } from "@angular/core";
 import { FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
-import { Switcher, StageType } from "src/app/views/protect/protected.model";
+import { Tab, StageType } from "src/app/views/protect/protected.model";
 import { StateComponent } from "../stage.component";
 
 @Component({
-  selector: 'onw-stage-switcher',
-  templateUrl: './switcher.component.html',
+  selector: 'onw-stage-tab',
+  templateUrl: './tab.component.html',
   styleUrls: ['../stage.component.scss'],
   imports: [
     ReactiveFormsModule
   ]
 })
-export class SwitcherComponent extends StateComponent<Switcher> {
+export class TabComponent extends StateComponent<Tab> {
+
+  @Input() set type(type: StageType.Switcher | StageType.NewTab | StageType.CloseTab) {
+    this.formGroup.patchValue({ type });
+  }
+
   formGroup: FormGroup = this._fb.group({
     id: ['', Validators.required],
     type: [StageType.Switcher, Validators.required],
     name: ['', Validators.required],
-    selector: ['', Validators.required]
+    tabName: ['', Validators.required]
   });
 
   constructor() {

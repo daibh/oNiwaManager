@@ -2,7 +2,7 @@ import { Component, computed, inject, signal, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { BrowserService } from "../browser.service";
-import { ToggleControl, ListControl, FreeListControl } from "@share/components";
+import { ToggleControl, ListControl, FreeListControl, ListSelectControl } from "@share/components";
 import { toObservable } from "@angular/core/rxjs-interop";
 import { isDefined } from "@share/operators";
 import { BrowserSignalEvent } from "../browser.model";
@@ -17,6 +17,7 @@ import { filter } from "rxjs";
     ReactiveFormsModule,
     ToggleControl,
     ListControl,
+    ListSelectControl,
     FreeListControl
   ],
   providers: []
@@ -35,6 +36,7 @@ export class EditBrowserProfileComponent implements OnInit {
   readonly isEdit = computed(() => isDefined(this._activatedRoute.snapshot.params['id']));
   readonly id = computed(() => this._activatedRoute.snapshot.params['id'] ?? '');
   readonly extensionOptions = computed(() => this._service.extensions().map(x => ({ label: x.name, value: x.id })));
+  readonly proxyOptions = computed(() => this._service.proxies().map(x => ({ label: `${x.host}:${x.port}`, value: x.id })));
 
   constructor() {
     this.formGroup = this._fb.group({
@@ -47,6 +49,7 @@ export class EditBrowserProfileComponent implements OnInit {
     });
 
     this._service.loadExtensions();
+    this._service.loadProxies();
   }
 
   ngOnInit(): void {

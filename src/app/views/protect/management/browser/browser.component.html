@@ -4,7 +4,7 @@
       <div class="section-filter mt-3">
         <div class="row" [formGroup]="formGroup">
           <div class="col-auto d-flex flex-fill justify-content-end">
-            <a class="btn btn-primary" [routerLink]="['/', 'management', 'edit-profile',]">
+            <a class="btn btn-primary" [routerLink]="['/', 'management', 'edit-profile']">
               <i class="bi bi-plus"></i>
               <span>Create profile</span>
             </a>
@@ -23,7 +23,7 @@
             {{item.isMobile ? 'Yes' : 'No'}}
           </ng-template>
           <ng-template let-item tableColumn="Proxy">
-            {{item.proxyId || 'None'}}
+            {{item.proxyId ? `${item.proxy.host}:${item.proxy.port}` : '-'}}
           </ng-template>
           <ng-template let-item tableColumn="Created At">
             {{item.createdAt | date: 'dd/MM/yyyy'}}

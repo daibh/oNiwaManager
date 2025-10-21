@@ -13,12 +13,6 @@
           <label for="inputSearch" class="visually-hidden">Tìm kiếm</label>
           <input id="inputSearch" type="text" class="form-control" formControlName="term" placeholder="Tìm kiếm" />
         </div>
-        <div class="col-auto d-flex flex-fill justify-content-end">
-          <a class="btn btn-primary" [routerLink]="['/', 'task-schedulers', 'create']">
-            <i class="bi bi-plus"></i>
-            <span>Tạo mới</span>
-          </a>
-        </div>
       </div>
     </div>
     <div class="section-content mt-3">
@@ -32,28 +26,37 @@
         <ng-template let-item tableColumn="Name">
           {{item.name}}
         </ng-template>
-        <ng-template let-item tableColumn="Replay">
-          <onw-ctrl-toggle [ngModel]="item.replay" [ngModelOptions]="{ standalone: true }" [disabled]="true"></onw-ctrl-toggle>
+        <ng-template let-item tableColumn="isEnabled">
+          <onw-ctrl-toggle [ngModel]="item.isEnabled" [ngModelOptions]="{ standalone: true }"
+            [disabled]="true"></onw-ctrl-toggle>
         </ng-template>
-        <ng-template let-item tableColumn="Cập nhật">
-          {{item.lastModified | date: 'dd/MM/yyyy'}}
+        <ng-template let-item tableColumn="Last run">
+          {{item.lastRunTime | date: 'dd/MM/yyyy HH:mm:ss'}}
+        </ng-template>
+        <ng-template let-item tableColumn="Bắt đầu">
+          {{item.createdAt | date: 'dd/MM/yyyy HH:mm:ss'}}
         </ng-template>
         <ng-template let-item tableColumn="">
-          <button class="btn btn-sm btn-link text-decoration-none" (click)="executeSchedule($event, item.id)">
-            <i class="bi bi-activity"></i>
-            <span class="ms-2">Execute</span>
-           </button>
-          <button class="btn btn-sm btn-link text-decoration-none text-secondary" (click)="editTaskScheduler($event, item.id)">
+          @if(isConnectedClient(item)) {
+            <button class="btn btn-sm btn-link text-decoration-none" (click)="executeSchedule($event, item.id)">
+              <i class="bi bi-activity"></i>
+              <span class="ms-2">Execute</span>
+            </button>
+          }
+          <button class="btn btn-sm btn-link text-decoration-none text-secondary"
+            (click)="editTaskScheduler($event, item.id)">
             <i class="bi bi-pencil"></i>
             <span class="ms-2">Edit</span>
-           </button>
-           <button class="btn btn-sm btn-link text-decoration-none text-danger" (click)="removeSchedule($event, item.id)">
+          </button>
+          <button class="btn btn-sm btn-link text-decoration-none text-danger"
+            (click)="removeSchedule($event, item.id)">
             <i class="bi bi-trash"></i>
             <span class="ms-2">Remove</span>
-           </button>
+          </button>
         </ng-template>
       </onw-table>
-      <onw-pagination [isLoading]="isLoading()" [totalRecords]="data().totalRecords" [itemsPerPage]="10" [currentPage]="page" (pageChange)="onPageChanged($event)"></onw-pagination>
+      <onw-pagination [isLoading]="isLoading()" [totalRecords]="data().totalRecords" [itemsPerPage]="10"
+        [currentPage]="page" (pageChange)="onPageChanged($event)"></onw-pagination>
     </div>
   </div>
 </div>

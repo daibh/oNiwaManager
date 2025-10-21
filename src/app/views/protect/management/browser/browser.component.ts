@@ -10,7 +10,7 @@ import { BrowserService } from "./browser.service";
 import { IPaginator } from "@share/models";
 import { BrowserSignalEvent } from "./browser.model";
 import { PaginationComponent } from "@share/components";
-import { IProfile } from "../../protected.model";
+import { IProfileDetail } from "../../protected.model";
 
 @Component({
   selector: 'onw-browser',
@@ -42,7 +42,7 @@ export class BrowserComponent implements OnInit {
     return isDefined(this._activatedRoute.firstChild);
   }
 
-  get profileData(): Signal<IPaginator<IProfile>> {
+  get profileData(): Signal<IPaginator<IProfileDetail>> {
     return this._service.profileData;
   }
 

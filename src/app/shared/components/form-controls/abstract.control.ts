@@ -51,8 +51,30 @@ export abstract class AbstractFormControl<T> implements ControlValueAccessor, Va
   }
 
   validate(control: AbstractControl<T, T>): ValidationErrors | null {
-    if (isDefined(this._ngControl) && isDefined(this._ngControl.validator)) {
-      return this._ngControl.validator(control);
+    const validators = [
+      this._ngControl?.validator,
+      this._ngControl?.asyncValidator,
+      this._ngControl?.control?.validator,
+      this._ngControl?.control?.asyncValidator
+    ].filter(isDefined);
+
+    if (validators.length) {
+      return validators.map(_validator => _validator(control)).filter(isDefined)?.[0]!;
+    }
+
+    return null;
+  }
+
+  validateValue(controlValue: { value?: T }): ValidationErrors | null {
+    const validators = [
+      this._ngControl?.validator,
+      this._ngControl?.asyncValidator,
+      this._ngControl?.control?.validator,
+      this._ngControl?.control?.asyncValidator
+    ].filter(isDefined);
+
+    if (validators.length) {
+      return validators.map(_validator => _validator(controlValue as any)).filter(isDefined)?.[0]!;
     }
 
     return null;

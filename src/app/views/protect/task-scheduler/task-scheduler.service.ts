@@ -2,14 +2,14 @@ import { computed, inject, Injectable, OnDestroy, signal } from "@angular/core";
 import { IPaginator, IQueryParam } from "@share/models";
 import { TaskSchedulerEvent, ITaskSchedulerLoadState } from "./task-scheduler.model";
 import { SignalrService } from "@core/services";
-import { IProfileDetail, TaskScheduler, IWorkflow } from "../protected.model";
+import { IProfileDetail, TaskScheduler, IWorkflow, IScheduler } from "../protected.model";
 import { WorkflowSignalEvent } from "../workflow/workflow.model";
 
 @Injectable()
 export class TaskSchedulerService implements OnDestroy {
   private readonly _default = { items: [], totalRecords: 0 };
   private readonly _signalService = inject(SignalrService);
-  private readonly _data = signal<IPaginator<TaskScheduler>>(this._default);
+  private readonly _data = signal<IPaginator<IScheduler>>(this._default);
   private readonly _taskScheduler = signal<TaskScheduler | undefined>(undefined);
   private readonly _workflows = signal<IPaginator<IWorkflow>>(this._default);
   private readonly _profileDetails = signal<IProfileDetail[]>([]);
@@ -18,7 +18,7 @@ export class TaskSchedulerService implements OnDestroy {
 
   private readonly updateLoadState = (event: keyof ITaskSchedulerLoadState, isLoading: boolean): void => this._isLoading.update((state) => ({ ...state, [event]: isLoading }));
 
-  private readonly _loadedSchedulesEventFn = (data: IPaginator<TaskScheduler>) => {
+  private readonly _loadedSchedulesEventFn = (data: IPaginator<IScheduler>) => {
     console.log('_loadedSchedulesFn', data);
     this._data.set(data);
     this.updateLoadState(TaskSchedulerEvent.loadSchedulesEvent, false);
@@ -93,9 +93,9 @@ export class TaskSchedulerService implements OnDestroy {
     this._signalService.dispatch(TaskSchedulerEvent.removeScheduleEvent, itemId);
   }
 
-  executeSchedule(itemId: string, clientIdList: string[]): void {
-    console.log('executeSchedule', itemId, clientIdList);
-    this._signalService.dispatch(TaskSchedulerEvent.executeTaskEvent, itemId, clientIdList);
+  executeSchedule(itemId: string): void {
+    console.log('executeSchedule', itemId);
+    this._signalService.dispatch(TaskSchedulerEvent.executeTaskEvent, itemId);
   }
 
   ngOnDestroy(): void {

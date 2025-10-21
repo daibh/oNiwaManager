@@ -42,8 +42,14 @@
                   @case (stageType.Router) {
                     <onw-stage-router [hidden]="!isActive(stage.value)" [formControlName]="$index"></onw-stage-router>
                   }
+                  @case (stageType.NewTab) {
+                    <onw-stage-tab [type]="stageType.NewTab" [hidden]="!isActive(stage.value)" [formControlName]="$index"></onw-stage-tab>
+                  }
                   @case (stageType.Switcher) {
-                    <onw-stage-switcher [hidden]="!isActive(stage.value)" [formControlName]="$index"></onw-stage-switcher>
+                    <onw-stage-tab [type]="stageType.Switcher" [hidden]="!isActive(stage.value)" [formControlName]="$index"></onw-stage-tab>
+                  }
+                  @case (stageType.CloseTab) {
+                    <onw-stage-tab [type]="stageType.CloseTab" [hidden]="!isActive(stage.value)" [formControlName]="$index"></onw-stage-tab>
                   }
                   @case (stageType.Store) {
                     <onw-stage-storage [hidden]="!isActive(stage.value)" [formControlName]="$index"></onw-stage-storage>

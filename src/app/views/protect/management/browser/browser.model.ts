@@ -1,4 +1,5 @@
 import { ExtensionSignalEvent } from "../extension/extension.model";
+import { ProxySignalEvent } from "../proxy/proxy.model";
 
 export enum BrowserSignalEvent {
   loadPartialProfilesEvent = 'LoadPartialProfilesEvent',
@@ -15,4 +16,5 @@ export interface IBrowserLoadState {
   [BrowserSignalEvent.loadProfileEvent]?: boolean;
   [BrowserSignalEvent.createOrUpdateProfileEvent]?: boolean;
   [ExtensionSignalEvent.loadExtensionsEvent]?: boolean;
+  [ProxySignalEvent.loadProxiesEvent]?: boolean;
 }

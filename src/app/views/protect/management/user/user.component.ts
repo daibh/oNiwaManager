@@ -4,7 +4,7 @@ import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { isDefined } from "src/app/shared/operators/common.operator";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { tap } from "rxjs";
-import { DatePipe } from "@angular/common";
+import { DatePipe, JsonPipe } from "@angular/common";
 import { TableColumnDirective, TableComponent } from "src/app/shared/components/table";
 import { UserService } from "./user.service";
 import { IPaginator } from "@share/models";
@@ -21,7 +21,7 @@ import { PaginationComponent } from "@share/components";
     TableComponent,
     TableColumnDirective,
     PaginationComponent,
-    DatePipe,
+    DatePipe
   ],
   providers: []
 })

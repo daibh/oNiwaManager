@@ -1,7 +1,7 @@
-import { DatePipe, LowerCasePipe, NgIf } from "@angular/common";
+import { DatePipe, NgIf } from "@angular/common";
 import { Component, computed, inject, Signal } from "@angular/core";
 import { takeUntilDestroyed, toObservable } from "@angular/core/rxjs-interop";
-import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
 import { ActivatedRoute, Router, RouterLinkWithHref, RouterOutlet } from "@angular/router";
 import { PaginationComponent, TableColumnDirective, TableComponent } from "@share/components";
 import { IPaginator } from "@share/models";
@@ -10,6 +10,7 @@ import { filter, tap } from "rxjs";
 import { ClientService } from "./clients.service";
 import { ClientEvent } from "./clients.model";
 import { IClient } from "../protected.model";
+import { ModalComponent } from "@share/components/modal/modal.component";
 
 @Component({
   selector: 'onw-clients',
@@ -22,7 +23,7 @@ import { IClient } from "../protected.model";
     TableComponent,
     TableColumnDirective,
     PaginationComponent,
-    DatePipe,
+    ModalComponent,
     RouterOutlet
   ],
   providers: [ClientService]
@@ -35,6 +36,16 @@ export class ClientsComponent {
   readonly formGroup: FormGroup = new FormGroup({
     term: new FormControl(),
     category: new FormControl('*')
+  });
+
+  readonly configFormGroup: FormGroup = new FormGroup({
+    name: new FormControl('', Validators.required),
+    address: new FormControl('', Validators.required),
+    ownerId: new FormControl('', Validators.required),
+    appLocation: new FormControl('', Validators.required),
+    appDataLocation: new FormControl('', Validators.required),
+    driverAppPath: new FormControl('', Validators.required),
+    browserAppPath: new FormControl('', Validators.required)
   });
 
   get isOutlet(): boolean {
@@ -52,6 +63,7 @@ export class ClientsComponent {
   isLoading: Signal<boolean> = computed(() => this._service.isLoading()[ClientEvent.loadClientsEvent] ?? false);
   isRequested: Signal<boolean> = computed(() => this._service.isLoading()[ClientEvent.requestClientActivationTokenEvent] ?? false);
   requestedSubject$ = toObservable(this.isRequested);
+  showConfigModal = false;
 
   get data(): Signal<IPaginator<IClient>> {
     return this._service.data;
@@ -85,6 +97,32 @@ export class ClientsComponent {
 
   private _loadData(): void {
     this._service.loadData({ page: this.page, pageSize: this.size });
+  }
+
+  openConfigure($event: MouseEvent, item: IClient): void {
+    $event.preventDefault();
+    $event.stopPropagation();
+    console.log('Configure', item);
+    this.configFormGroup.patchValue({ ...item });
+    this.showConfigModal = true;
+  }
+
+  onSaveConfig(): void {
+    if( this.configFormGroup.invalid) {
+      console.log('Invalid form', this.configFormGroup.errors);
+      return;
+    }
+
+    const data = this.configFormGroup.getRawValue();
+    console.log('Config data', data, this.configFormGroup.value);
+    this._service.configureDriver(data);
+
+    this.configFormGroup.reset();
+    this.showConfigModal = false;
+  }
+
+  onCancel(): void {
+    this.configFormGroup.reset();
   }
 
   openTerminal($event: MouseEvent, itemId: string): void {

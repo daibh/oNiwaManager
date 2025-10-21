@@ -1,3 +1,8 @@
+export enum ProxyType {
+  Socks5 = 'Socks5',
+  Http = 'Http'
+}
+
 export enum BrowserType {
   Chrome = 'Chrome',
   Edge = 'Edge'
@@ -10,53 +15,55 @@ export enum JobState {
   Closed = 'Closed'
 }
 
-export enum StageType
-{
-    Navigate = 'Navigate',
-    Wait = 'Wait',
-    Touch = 'Touch',
-    Enter = 'Enter',
-    Command = 'Command',
-    Scroll = 'Scroll',
-    Router = 'Router',
-    Switcher = 'Switcher',
-    Store = 'Store',
-    Script = 'Script',
-    Broadcast = 'Broadcast'
+export enum StageType {
+  Navigate = 'Navigate',
+  Wait = 'Wait',
+  Touch = 'Touch',
+  Enter = 'Enter',
+  Command = 'Command',
+  Scroll = 'Scroll',
+  Router = 'Router',
+  Switcher = 'Switcher',
+  NewTab = 'NewTab',
+  CloseTab = 'CloseTab',
+  Store = 'Store',
+  Script = 'Script',
+  Broadcast = 'Broadcast'
 }
 
-export enum WaitType
-{
-    SpecificTime = 'SpecificTime',
-    LoadElement = 'LoadElement'
+export enum WaitType {
+  SpecificTime = 'SpecificTime',
+  LoadElement = 'LoadElement'
 }
 
-export enum TouchType
-{
-    Once = 'Once',
-    Util = 'Util'
+export enum TouchType {
+  Once = 'Once',
+  Util = 'Util'
 }
 
-export enum ScrollType
-{
-    DeltaFromViewport = 'DeltaFromViewport',
-    DeltaFromCurrent = 'DeltaFromCurrent',
-    ToElement = 'ToElement'
+export enum ScrollType {
+  DeltaFromViewport = 'DeltaFromViewport',
+  DeltaFromCurrent = 'DeltaFromCurrent',
+  ToElement = 'ToElement'
 }
 
-export enum StoreType
-{
-    Text = 'Text',
-    Image = 'Image',
-    Video = 'Video',
-    File = 'File'
+export enum StoreType {
+  Text = 'Text',
+  Image = 'Image',
+  Video = 'Video',
+  File = 'File'
 }
 
-export enum BroadcastType
-{
-    Dashboard = 'Dashboard',
-    Telegram = 'Telegram',
-    Email = 'Email'
+export enum BroadcastType {
+  Dashboard = 'Dashboard',
+  Telegram = 'Telegram',
+  Email = 'Email'
+}
+
+export enum SelectorType {
+  CssQuery = 'CssQuery',
+  XPath = 'XPath',
+  Text = 'Text'
 }
 
 export enum CommandKey {
@@ -94,21 +101,27 @@ export enum CommandKey {
   F5 = 57397,
 }
 
-export type TerminalRequest = 'Open' | 'Close' | 'Stop' | 'Restart';
+export type TerminalRequest = 'Open' | 'Close' | 'Stop' | 'Restart' | 'Fade';
 
 export enum ProtectedEvent {
-  loadClientsEvent = 'LoadOnlineClientsEvent',
-  loadedClientsEvent = 'LoadedOnlineClientsEvent'
+  loadClientProcessEvent = 'LoadClientProcessEvent',
+  loadDeviceProcessEvent = 'LoadDeviceProcessEvent',
+  loadedClientProcessEvent = 'LoadedClientProcessEvent',
+  loadedDeviceProcessEvent = 'LoadedDeviceProcessEvent',
 };
-
-export interface IProtectedEventLoadState {
-  [ProtectedEvent.loadClientsEvent]?: boolean;
-}
 
 export interface IBaseEntity {
   id?: string;
   createdAt?: Date;
   lastModified?: Date;
+}
+
+export interface IProxy extends IBaseEntity {
+  type: ProxyType;
+  host: string;
+  port: number;
+  userName: string;
+  password: string;
 }
 
 export interface IProfile extends IBaseEntity {
@@ -120,13 +133,14 @@ export interface IProfile extends IBaseEntity {
 }
 
 export interface IProfileDetail extends IProfile {
-  proxy: unknown;
+  proxy: IProxy;
   state: string;
 }
 
 export interface IProfileStack extends IProfileDetail {
   isOpening: boolean;
   isRunning: boolean;
+  isFading: boolean;
   jobName: string;
   executedCount: string;
 }
@@ -138,21 +152,61 @@ export interface IExtension extends IBaseEntity {
 
 export interface IClient extends IBaseEntity {
   name: string;
-  macAddress: string;
-  userId: string;
-  activationToken: string;
+  address: string;
+  ownerId: string;
+  productKey: string;
+  driverLocation?: string;
+  appLocation?: string;
+  appDataLocation?: string;
+  browserAppPath?: string;
+  driverAppPath?: string;
   createdAt: Date;
   lastModified: Date;
 }
 
+export interface IDevice extends IBaseEntity {
+  clientId: string;
+  name: string;
+  isMobile: boolean;
+  arguments: string;
+}
+
+export interface IClientProcess {
+  clientId: string;
+  clientName: string;
+  processId: number;
+  connectionId: string;
+}
+
+export interface IDeviceProcess {
+  clientId: string;
+  clientName: string;
+  deviceName: string;
+  processId: number;
+  connectionId: string;
+}
+
 export interface IClientConnection {
-  [key: string]: IClient;
+  source: string;
+  clientName: string;
+  deviceName: string;
+  networkAddress: string;
+  type: 'Client' | 'Device' | 'Other';
+}
+
+export interface ISingalConnection {
+  [key: string]: IClientConnection;
 }
 
 export interface IConnection {
   output: string;
   input: string;
   node: string;
+}
+
+export interface ISelector {
+  type: SelectorType;
+  value: string;
 }
 
 // Define the base Stage model
@@ -174,12 +228,12 @@ export interface Navigate extends Stage {
 
 export interface Wait extends Stage {
   waitType: WaitType;
-  selector: string;
+  selector: ISelector;
   waitTime: number;
 }
 
 export interface Touch extends Stage {
-  selector: string;
+  selector: ISelector;
   repeatOn: string;
   timeOnSeconds: number;
 }
@@ -189,26 +243,26 @@ export interface SimpleRouter extends Stage {
 }
 
 export interface Enter extends Stage {
-  selector: string;
+  selector: ISelector;
   text: string;
   speed: number;
 }
 
 export interface Command extends Stage {
-  selector: string;
+  selector: ISelector;
   keys: CommandKey[];
   speed: number;
 }
 
-export interface Switcher extends Stage {
-  selector: string;
+export interface Tab extends Stage {
+  tabName: string;
 }
 
 export interface Scroll extends Stage {
   scrollType: ScrollType;
   scrollX: number;
   scrollY: number;
-  selector: string;
+  selector: ISelector;
 }
 
 export interface Store extends Stage {
@@ -233,6 +287,22 @@ export interface IWorkflow extends IBaseEntity {
   name: string;
   startUrl: string;
   stages: Stage[]; // Array of stages, could be any of the Stage types
+}
+
+export interface IScheduler extends IBaseEntity {
+  $type: string; // Type discriminator: "Daily", "Hourly", etc.
+  name: string;
+  isEnabled: boolean;
+  lastRunTime?: string; // ISO date string
+  nextRunTime?: string; // Calculated on backend
+  clientId: string;
+  deviceNameList: string[];
+  workflowIdList: string[];
+  timeOfDay: string; // e.g., "14:00"
+  hours: number[]; // e.g., [0, 6, 12, 18]
+  intervalInHours: number;
+  startFrom: string; // ISO date string
+  runTimes: string[]; // ISO date strings
 }
 
 // Define the Tour model with the stages

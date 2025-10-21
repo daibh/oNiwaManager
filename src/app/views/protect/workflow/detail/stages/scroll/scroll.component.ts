@@ -6,6 +6,7 @@ import { IOption, SegmentControl } from "@share/components";
 import { requiredOnValidator } from "../validators/wait.validator";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { tap } from "rxjs";
+import { SelectorControl } from "../selector/selector.control";
 
 @Component({
   selector: 'onw-stage-scroll',
@@ -18,7 +19,8 @@ import { tap } from "rxjs";
   `,
   imports: [
     ReactiveFormsModule,
-    SegmentControl
+    SegmentControl,
+    SelectorControl
   ]
 })
 export class ScrollComponent extends StateComponent<Scroll> {
@@ -35,7 +37,7 @@ export class ScrollComponent extends StateComponent<Scroll> {
     scrollType: [ScrollType.DeltaFromCurrent, Validators.required],
     scrollX: [0, requiredOnValidator('scrollType', [ScrollType.DeltaFromViewport, ScrollType.DeltaFromCurrent])],
     scrollY: [100, requiredOnValidator('scrollType', [ScrollType.DeltaFromViewport, ScrollType.DeltaFromCurrent])],
-    selector: ['', requiredOnValidator('scrollType', [ScrollType.DeltaFromCurrent, ScrollType.ToElement])],
+    selector: [undefined, requiredOnValidator('scrollType', [ScrollType.DeltaFromCurrent, ScrollType.ToElement])],
   });
 
   constructor() {

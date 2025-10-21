@@ -5,7 +5,7 @@
         <div class="row">
           <div class="col stage-type">
             <i class="bi bi-arrow-right-circle align-content-around"></i>
-            <span>Switcher</span>
+            <span>{{formGroup.controls['type'].value}}</span>
           </div>
         </div>
       </div>
@@ -18,9 +18,9 @@
     </div>
 
     <div class="row mt-2">
-      <div class="col-3 align-content-center">Window name</div>
+      <div class="col-3 align-content-center">Tab name</div>
       <div class="col-9">
-        <input class="form-control" formControlName="selector" [placeholder]="placeholder() || 'Window name'">
+        <input class="form-control" formControlName="tabName" [placeholder]="placeholder() || 'Tab or Windows name'">
       </div>
     </div>
   </div>

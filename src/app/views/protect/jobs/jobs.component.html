@@ -26,11 +26,11 @@
         <ng-template let-item tableColumn="Client">
           <span [class]="item.state | lowercase">
             <em>{{item.clientName}}</em>
-            <em>{{item.clientAddress}}</em>
+            <em>{{item.macAddress}}</em>
           </span>
         </ng-template>
-        <ng-template let-item tableColumn="Processor">
-          <span [class]="item.state | lowercase">{{item.processId}}</span>
+        <ng-template let-item tableColumn="Device">
+          <span [class]="item.state | lowercase">{{item.deviceName}}</span>
         </ng-template>
         <ng-template let-item tableColumn="State">
           <strong class="status" [class]="item.state | lowercase">{{item.state}}</strong>

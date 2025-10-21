@@ -10,6 +10,8 @@ import { BrowserComponent } from "./browser/browser.component";
 import { BrowserService } from "./browser/browser.service";
 import { ExtensionComponent } from "./extension/extension.component";
 import { ExtensionService } from "./extension/extension.service";
+import { ProxyComponent } from "./proxy/proxy.component";
+import { ProxyService } from "./proxy/proxy.service";
 
 @Component({
   selector: 'onw-management',
@@ -24,9 +26,10 @@ import { ExtensionService } from "./extension/extension.service";
     TabContentDirective,
     UserComponent,
     BrowserComponent,
+    ProxyComponent,
     ExtensionComponent
   ],
-  providers: [BrowserService, ExtensionService]
+  providers: [BrowserService, ProxyService, ExtensionService]
 })
 export class ManagementComponent {
   private readonly _activatedRoute = inject(ActivatedRoute);

@@ -61,7 +61,7 @@ export class EditComponent implements OnInit {
 
     const { name, macAddress, userId } = this.formGroup.getRawValue();
 
-    this._service.createOrUpdate({ name, macAddress, userId });
+    this._service.createOrUpdate({ name, address: macAddress, ownerId: userId });
     this._router.navigate(['', 'clients']);
   }
 

@@ -9,7 +9,8 @@ import { isDefined } from "@share/operators/common.operator";
 import { tap } from "rxjs";
 import { TaskSchedulerService } from "./task-scheduler.service";
 import { TaskSchedulerEvent } from "./task-scheduler.model";
-import { TaskScheduler } from "../protected.model";
+import { IScheduler, TaskScheduler } from "../protected.model";
+import { ProtectedService } from "../protected.service";
 
 @Component({
   selector: 'onw-task-scheduler',
@@ -32,6 +33,7 @@ import { TaskScheduler } from "../protected.model";
 export class TaskSchedulerComponent {
   private readonly _activatedRoute = inject(ActivatedRoute);
   private readonly _service = inject(TaskSchedulerService);
+  private readonly _protectedService = inject(ProtectedService);
   private readonly _router = inject(Router);
 
   readonly formGroup: FormGroup = new FormGroup({
@@ -53,7 +55,7 @@ export class TaskSchedulerComponent {
 
   isLoading: Signal<boolean> = computed(() => this._service.isLoading()[TaskSchedulerEvent.loadSchedulesEvent] ?? false);
 
-  get data(): Signal<IPaginator<TaskScheduler>> {
+  get data(): Signal<IPaginator<IScheduler>> {
     return this._service.data;
   }
 
@@ -79,11 +81,15 @@ export class TaskSchedulerComponent {
     this._service.loadData({ page: this.page, pageSize: this.size });
   }
 
+  isConnectedClient(item: IScheduler): boolean {
+    return this._protectedService.clientProcess().some(_ => _.clientId === item.clientId && isDefined(_.connectionId));
+  }
+
   executeSchedule($event: MouseEvent, itemId: string): void {
     $event.preventDefault();
     $event.stopPropagation();
 
-    this._router.navigate(['/', 'task-schedulers', 'execute', itemId]);
+    this._service.executeSchedule(itemId);
   }
 
   editTaskScheduler($event: MouseEvent, itemId: string): void {

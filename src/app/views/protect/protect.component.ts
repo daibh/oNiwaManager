@@ -87,6 +87,6 @@ export class ProtectComponent implements OnInit {
   private readonly _protectedService = inject(ProtectedService);
 
   ngOnInit(): void {
-    this._protectedService.loadClients();
+    this._protectedService.loadProcesses();
   }
 }

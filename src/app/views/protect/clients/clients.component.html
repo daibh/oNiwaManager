@@ -31,18 +31,16 @@
           <span>{{item.name}}</span>
         </ng-template>
         <ng-template let-item tableColumn="Mac Address">
-          <span>{{item.macAddress}}</span>
-        </ng-template>
-        <ng-template let-item tableColumn="User Id">
-          <span>{{item.userId}}</span>
+          <span>{{item.address}}</span>
         </ng-template>
         <ng-template let-item tableColumn="Activation Key">
-          <span>{{item.activationToken}}</span>
-        </ng-template>
-        <ng-template let-item tableColumn="Cập nhật">
-          {{item.lastModified | date: 'dd/MM/yyyy'}}
+          <span>{{item.productKey}}</span>
         </ng-template>
         <ng-template let-item tableColumn="">
+          <button class="btn btn-sm btn-link text-decoration-none text-danger-emphasis" (click)="openConfigure($event, item)">
+            <i class="bi bi-gear-wide-connected"></i>
+            <span class="ms-2">Configure</span>
+          </button>
           <button class="btn btn-sm btn-link text-decoration-none text-violet" (click)="openTerminal($event, item.id)">
             <i class="bi bi-terminal"></i>
             <span class="ms-2">Terminal</span>
@@ -74,3 +72,46 @@
   </div>
 </div>
 <div class="offcanvas-backdrop fade" [class.show]="isOutlet"></div>
+
+<onw-modal [(isShown)]="showConfigModal" (onOk)="onSaveConfig()" (onCancel)="onCancel()" title="Driver setup">
+  <div [formGroup]="configFormGroup" class="row">
+    <div class="col">
+      <div class="row">
+        <div class="col-4 align-content-center">Client Name</div>
+        <div class="col-8">
+          <input type="text" class="form-control" formControlName="name" placeholder="Client Name">
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col-4 align-content-center">Mac Address</div>
+        <div class="col-8">
+          <input type="text" class="form-control" formControlName="address" placeholder="Mac Address">
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col-4 align-content-center">App Location</div>
+        <div class="col-8">
+          <input type="text" class="form-control" formControlName="appLocation" placeholder="Driver Location">
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col-4 align-content-center">Data Location</div>
+        <div class="col-8">
+          <input type="text" class="form-control" formControlName="appDataLocation" placeholder="Driver Location">
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col-4 align-content-center">Driver Path</div>
+        <div class="col-8">
+          <input type="text" class="form-control" formControlName="driverAppPath" placeholder="Driver Location">
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col-4 align-content-center">Browser Path</div>
+        <div class="col-8">
+          <input type="text" class="form-control" formControlName="browserAppPath" placeholder="Driver Location">
+        </div>
+      </div>
+    </div>
+  </div>
+</onw-modal>

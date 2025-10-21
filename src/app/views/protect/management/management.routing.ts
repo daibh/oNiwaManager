@@ -27,6 +27,28 @@ export const route: Route = {
       }
     },
     {
+      path: 'edit-proxy',
+      pathMatch: 'full',
+      loadComponent: () => import('./proxy/edit/edit.component').then(_ => _.EditComponent),
+      data: {
+        header: {
+          icon: 'bi-pencil',
+          title: 'Create Proxy'
+        }
+      }
+    },
+    {
+      path: 'edit-proxy/:id',
+      pathMatch: 'full',
+      loadComponent: () => import('./proxy/edit/edit.component').then(_ => _.EditComponent),
+      data: {
+        header: {
+          icon: 'bi-pencil',
+          title: 'Edit Proxy'
+        }
+      }
+    },
+    {
       path: 'edit-extension',
       pathMatch: 'full',
       loadComponent: () => import('./extension/edit/edit.component').then(_ => _.EditComponent),

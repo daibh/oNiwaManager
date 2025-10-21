@@ -15,7 +15,7 @@ import { TouchComponent } from "./stages/touch/touch.component";
 import { RouterComponent } from "./stages/router/router.component";
 import { EnterComponent } from "./stages/enter/enter.component";
 import { CommandComponent } from "./stages/command/command.component";
-import { SwitcherComponent } from "./stages/switcher/switcher.component";
+import { TabComponent } from "./stages/tab/tab.component";
 import { ScrollComponent } from "./stages/scroll/scroll.component";
 import { StorageComponent } from "./stages/storage/storage.component";
 import { ScriptComponent } from "./stages/script/script.component";
@@ -36,7 +36,7 @@ import { BroadcastComponent } from "./stages/broadcast/broadcast.component";
     CommandComponent,
     ScrollComponent,
     RouterComponent,
-    SwitcherComponent,
+    TabComponent,
     StorageComponent,
     ScriptComponent,
     BroadcastComponent

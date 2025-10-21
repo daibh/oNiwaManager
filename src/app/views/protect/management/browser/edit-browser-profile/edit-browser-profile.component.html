@@ -21,9 +21,9 @@
             </div>
           </div>
           <div class="row mt-3">
-            <div class="col-3 align-content-center">Proxy setting</div>
+            <div class="col-3 align-content-start">Proxy setting</div>
             <div class="col-9">
-              <input type="text" class="form-control" formControlName="proxyId" placeholder="Proxy setting">
+              <onw-ctrl-list-select [options]="proxyOptions()" formControlName="proxyId"></onw-ctrl-list-select>
             </div>
           </div>
           <div class="row mt-3">
@@ -49,8 +49,5 @@
           </div>
         </div>
       </div>
-    </div>
-    <div class="col-auto">
-
     </div>
   </div>

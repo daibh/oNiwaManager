@@ -42,7 +42,6 @@ export class EditComponent implements OnInit {
     this.formGroup = this._fb.group({
       id: [this.id()],
       name: ['', Validators.required],
-      profileIdList: [[], Validators.required],
       workflowIdList: [[]],
       replay: [false, Validators.required]
     });

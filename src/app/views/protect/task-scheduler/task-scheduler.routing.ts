@@ -11,17 +11,6 @@ export const route: Route = {
   },
   children: [
     {
-      path: 'create',
-      pathMatch: 'full',
-      loadComponent: () => import('./edit/edit.component').then(_ => _.EditComponent),
-      data: {
-        header: {
-          icon: 'bi-plus',
-          title: 'Create'
-        }
-      }
-    },
-    {
       path: 'edit/:id',
       pathMatch: 'full',
       loadComponent: () => import('./edit/edit.component').then(_ => _.EditComponent),
@@ -29,17 +18,6 @@ export const route: Route = {
         header: {
           icon: 'bi-plus',
           title: 'Edit'
-        }
-      }
-    },
-    {
-      path: 'execute/:id',
-      pathMatch: 'full',
-      loadComponent: () => import('./execute/execute.component').then(_ => _.ExecuteComponent),
-      data: {
-        header: {
-          icon: 'bi-plus',
-          title: 'Execute'
         }
       }
     }
